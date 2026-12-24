@@ -383,13 +383,13 @@
       }
 
       .page-content {
-        animation: fadeInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        animation: fadeInUp 0.25s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       @keyframes fadeInUp {
         from {
           opacity: 0;
-          transform: translateY(20px);
+          transform: translateY(10px);
         }
         to {
           opacity: 1;
@@ -424,17 +424,6 @@
 
       .page-title {
         font-size: 2rem;
-        animation: slideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-      }
-      @keyframes slideIn {
-        from {
-          opacity: 0;
-          transform: translateX(-20px);
-        }
-        to {
-          opacity: 1;
-          transform: translateX(0);
-        }
       }
 
       .skill-badge {
@@ -474,19 +463,6 @@
         box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
       }
 
-      #hero-name {
-        animation: fadeInScale 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-      }
-      @keyframes fadeInScale {
-        from {
-          opacity: 0;
-          transform: scale(0.9);
-        }
-        to {
-          opacity: 1;
-          transform: scale(1);
-        }
-      }
 
       main {
         scroll-behavior: smooth;
@@ -1036,7 +1012,7 @@
     
       /* Logo sizing and placement only */
       .navbar-brand .gs-logo { height: 28px; width: auto; display: block; }
-      .footer-logo { height: 36px; width: auto; display: block; margin: 0 auto 0.5rem; }
+      .footer-logo { height: 32px; width: auto; display: block; margin: 0 auto 8px; }
       @media (min-width: 1024px) {
         #navbar > div { display: flex; align-items: center; gap: 1.5rem; }
         #navbar .navbar-toggle-row { display: block; flex-shrink: 0; }
@@ -1162,6 +1138,7 @@
 
       /* ===== Shared width: navbar, main, footer ===== */
       #navbar > div, main > div, #footer > div { max-width:76rem!important; padding-left:clamp(1.25rem,4vw,2.5rem)!important; padding-right:clamp(1.25rem,4vw,2.5rem)!important; }
+      #footer > div { padding-top:16px!important; padding-bottom:16px!important; }
       #about-description { max-width:72ch; margin-left:auto; margin-right:auto; }
       /* ===== Home: keep the resume button above the fold ===== */
       main > div { padding-top:2rem!important; }
@@ -1180,8 +1157,8 @@
       .lg svg, .lg img { width:auto; height:auto; max-width:26px; max-height:26px; object-fit:contain; display:block; }
       .lg svg { width:24px; height:24px; }
       /* ===== Contact ===== */
-      #page-contact .page-title { margin-bottom:.5rem!important; }
-      .contact-subtitle { text-align:center; color:#9B9B9B; margin:0 0 2rem; }
+      .page-title { margin-bottom:0.5rem!important; }
+      .page-subtitle { text-align:center; color:var(--muted); margin:0 0 2rem; }
       #page-contact .contact-grid { grid-template-columns:minmax(300px,.92fr) minmax(420px,1.35fr); gap:24px; align-items:stretch; }
       @media (max-width:899.98px) { #page-contact .contact-grid { grid-template-columns:minmax(0,1fr); } }
       #page-contact .section-card { padding:28px!important; min-width:0; }
@@ -1194,7 +1171,7 @@
       .contact-value { font-weight:600; line-height:44px; min-width:0; }
       #page-contact .contact-row a.contact-value { color:var(--text)!important; margin:0; line-height:1.5; padding-top:10px; }
       .pills { display:flex; flex-wrap:wrap; gap:10px; margin-top:6px; }
-      #page-contact .pills a { display:inline-flex; align-items:center; gap:8px; margin:0; padding:8px 16px; border-radius:999px; font-size:.875rem; font-weight:600; text-decoration:none; }
+      #page-contact .pills a { display:inline-flex; align-items:center; gap:8px; margin:0; padding:8px 16px; border-radius:6px; font-size:.875rem; font-weight:600; text-decoration:none; }
       #page-contact .pills a svg { width:16px; height:16px; flex:none; }
       #page-contact .pills a.call { background:#2383E2; color:#fff!important; }
       #page-contact .pills a.wa { background:#25D366; color:#06210F!important; }
@@ -1208,6 +1185,77 @@
       #page-contact .message-form input:focus, #page-contact .message-form textarea:focus { border-color:#2383E2!important; }
       #page-contact .message-form button { justify-self:stretch; width:100%; display:flex; align-items:center; justify-content:center; gap:8px; padding:12px 20px; border-radius:8px; font-weight:600; }
       .message-form button svg { width:17px; height:17px; }
+
+      /* ===== Flat layout: no box-within-box ===== */
+      .page-content:not(#page-contact) section.section-card,
+      .page-content:not(#page-contact) section.section-card:hover { background:transparent!important; border:0!important; box-shadow:none!important; padding-left:0!important; padding-right:0!important; }
+      .lg, #page-contact .contact-row .lg { background:transparent!important; border:0!important; box-shadow:none!important; }
+      .exp-badge, .exp-badge:hover { background:transparent!important; border:0!important; padding:0!important; margin:0!important; color:var(--muted)!important; text-transform:uppercase; letter-spacing:.06em; }
+
+      /* ===== Education, Experience, Projects, Achievements: hairline rows ===== */
+      :is(#page-education, #page-work-experience, #page-projects, #page-achievements) .tiles { display:flex!important; flex-direction:column; gap:0; }
+      :is(#page-education, #page-work-experience, #page-projects, #page-achievements) .tiles>.tile { background:transparent!important; border:0!important; border-radius:0!important; padding:20px 8px!important; margin:0!important; box-shadow:none!important; transform:none!important; }
+      :is(#page-education, #page-work-experience, #page-projects, #page-achievements) .tiles>.tile~.tile { border-top:1px solid rgba(255,255,255,.08)!important; }
+      :is(#page-education, #page-work-experience, #page-projects, #page-achievements) .tiles>.tile:hover { background:#202020!important; }
+      :is(#page-education, #page-work-experience, #page-projects, #page-achievements) .tile>div { flex-direction:row!important; align-items:flex-start!important; }
+      :is(#page-education, #page-work-experience, #page-projects, #page-achievements) .tile>div>div { display:grid; grid-template-columns:minmax(0,1fr) fit-content(40%); column-gap:24px; row-gap:2px; min-width:0; }
+      :is(#page-education, #page-work-experience, #page-projects, #page-achievements) .tile>div>div>* { grid-column:1; justify-self:start; margin-top:0; margin-bottom:0; }
+      :is(#page-education, #page-work-experience, #page-projects, #page-achievements) .tile br { display:none; }
+      .tile h2 { order:-3; }
+      .tile .when { order:-2; }
+      .tile .exp-badge { order:-1; }
+      :is(#page-education, #page-work-experience, #page-projects, #page-achievements) .tile .when { grid-column:2; grid-row:1; justify-self:end; text-align:right; }
+      :is(#page-education, #page-work-experience, #page-projects, #page-achievements) .tile :is(p, .note, .actions) { grid-column:1/-1; }
+      :is(#page-education, #page-work-experience, #page-projects, #page-achievements) .tile .actions { margin-top:8px; }
+      @media (max-width:600px) {
+        :is(#page-education, #page-work-experience, #page-projects, #page-achievements) .tile>div>div { grid-template-columns:minmax(0,1fr); }
+        :is(#page-education, #page-work-experience, #page-projects, #page-achievements) .tile .when { grid-column:1; grid-row:auto; order:0; justify-self:start; text-align:left; }
+      }
+
+      /* ===== Profiles and Certificates: single-layer cards ===== */
+      #page-technical-profiles .minis>.contact-item, .cert-card { background:#202020!important; border:1px solid rgba(255,255,255,.08)!important; box-shadow:none!important; transform:none!important; }
+      #page-technical-profiles .minis>.contact-item:hover, .cert-card:hover { background:#202020!important; border-color:rgba(255,255,255,.16)!important; }
+      /* ===== Project tech-stack badges ===== */
+      #page-projects .tile .stack { grid-column:1/-1; justify-self:stretch; display:flex; flex-direction:row; flex-wrap:wrap; gap:6px; margin-top:6px; }
+      .tech { display:inline-flex; align-items:center; gap:5px; padding:3px 8px; border-radius:6px; background:rgba(255,255,255,.05); font-size:12px; line-height:1.4; color:var(--muted); }
+      .tech svg { width:14px; height:14px; flex:none; }
+      /* ===== Navbar: underline indicator, no background boxes ===== */
+      #navbar { border-bottom:1px solid rgba(255,255,255,.08)!important; }
+      #navbar .nav-btn, #navbar .nav-btn:hover, #navbar .nav-btn:active, #navbar .nav-btn.active { position:relative; background:transparent!important; border-radius:0!important; box-shadow:none!important; transform:none!important; }
+      #navbar .nav-btn { transition:color .2s ease!important; }
+      #navbar .nav-btn:hover, #navbar .nav-btn.active { color:#fff!important; }
+      #navbar .nav-btn.active::after { content:""; position:absolute; left:12px; right:12px; bottom:0; height:2px; background:#2383e2; }
+      @media (min-width:1024px) {
+        #navbar #navbar-menu { column-gap:6px!important; }
+        #navbar .nav-btn.active::after { bottom:-16px; }
+        #navbar #navbar-menu .nav-btn { padding-left:12px!important; padding-right:12px!important; }
+        #navbar #navbar-menu .nav-btn + .nav-btn::before { content:""; position:absolute; left:-3.5px; top:50%; width:1px; height:14px; margin-top:-7px; background:rgba(255,255,255,.14); }
+      }
+      @media (min-width:1024px) and (max-width:1179.98px) {
+        #navbar #navbar-menu { column-gap:2px!important; }
+        #navbar #navbar-menu .nav-btn { padding-left:7px!important; padding-right:7px!important; font-size:.8125rem!important; }
+        #navbar .nav-btn.active::after { left:7px; right:7px; }
+        #navbar #navbar-menu .nav-btn + .nav-btn::before { left:-1.5px; }
+      }
+      @media (max-width:1023.98px) {
+        #navbar .nav-btn.active::after { content:none; }
+        #navbar .nav-btn.active::before { content:""; position:absolute; left:0; top:50%; width:2px; height:16px; margin-top:-8px; border-radius:1px; background:#2383e2; }
+        #navbar.nav-open { position:fixed!important; inset:0; z-index:100; height:100vh; height:100dvh; overflow-y:auto; overscroll-behavior:contain; background:#191919!important; }
+        html:has(#navbar.nav-open) { overflow:hidden; }
+        #navbar.nav-open #navbar-menu { max-height:none!important; overflow:visible!important; gap:0!important; }
+        #navbar #navbar-menu .nav-btn { min-height:46px; margin:0!important; padding:10px 12px!important; border-bottom:1px solid rgba(255,255,255,.08)!important; }
+        #navbar #navbar-menu .nav-btn:last-child { border-bottom:0!important; }
+        #navbar #navbar-toggle-btn, #navbar #navbar-toggle-btn:hover, #navbar #navbar-toggle-btn:active { border:0!important; background:transparent!important; box-shadow:none!important; }
+      }
+      /* ===== Compact desktop header ===== */
+      @media (min-width:1024px) {
+        #navbar > div { display:flex!important; align-items:center!important; padding-top:0!important; padding-bottom:0!important; min-height:60px; }
+        #navbar .navbar-toggle-row, #navbar #navbar-menu { align-items:center!important; margin-top:0!important; margin-bottom:0!important; padding-top:0!important; padding-bottom:0!important; }
+        #navbar #navbar-menu .nav-btn { height:60px; margin:0!important; padding-top:18px!important; padding-bottom:18px!important; line-height:24px!important; }
+        #navbar .nav-btn.active::after { bottom:0!important; }
+      }
+      .hp-field { position:absolute!important; left:-9999px; }
+      #form-status { margin:0; font-size:.875rem; color:var(--muted); min-height:1.3em; }
     </style>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 </head>
@@ -1441,7 +1489,8 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
         <!-- default (display:none); toggled via nav.                     -->
         <!-- ============================================================ -->
         <div id="page-education" class="page-content" style="display: none">
-          <h1 class="mb-8 font-bold text-center page-title" style="color: #e5e5e5">Education</h1>
+          <h2 class="mb-8 font-bold text-center page-title" style="color: #e5e5e5">Education</h2>
+          <p class="page-subtitle">Academic background, qualifications, and institutional milestones.</p>
           <section
             class="section-card rounded-lg p-6 mb-6"
             style="
@@ -1457,7 +1506,7 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
                 <div class="flex items-start gap-3">
                   <div class="w-2 h-2 rounded-full mt-2 flex-shrink-0" style="background: #3b82f6"></div>
                   <div id="education-1" class="flex-1">
-                    <h3>Karpagam College of Engineering</h3><br /><span style="opacity: 0.9"
+                    <h2>Karpagam College of Engineering</h2><br /><span style="opacity: 0.9"
                       >Bachelor of Technology, Information Technology</span
                     ><br /><span style="color: #6b7280; font-size: 0.875rem">2025 - 2029</span>
                   <span class="sub">CGPA: 8.45/10 · Merit Scholarship (100% Tuition &amp; 25% Hostel Waiver)</span></div>
@@ -1467,7 +1516,7 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
                 <div class="flex items-start gap-3">
                   <div class="w-2 h-2 rounded-full mt-2 flex-shrink-0" style="background: #3b82f6"></div>
                   <div id="education-2" class="flex-1">
-                    <h3>Sri Venkateswara Matriculation Higher Secondary School</h3><br /><span
+                    <h2>Sri Venkateswara Matriculation Higher Secondary School</h2><br /><span
                       style="opacity: 0.9"
                       >HSE</span
                     ><br /><span style="color: #6b7280; font-size: 0.875rem">2023 - 2025</span>
@@ -1478,34 +1527,13 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
                 <div class="flex items-start gap-3">
                   <div class="w-2 h-2 rounded-full mt-2 flex-shrink-0" style="background: #3b82f6"></div>
                   <div id="education-3" class="flex-1">
-                    <h3>Venganar Vajram Matriculation Higher Secondary School</h3><br /><span
+                    <h2>Venganar Vajram Matriculation Higher Secondary School</h2><br /><span
                       style="opacity: 0.9"
                       >SSLC</span
                     ><br /><span style="color: #6b7280; font-size: 0.875rem">2022 - 2023</span>
                   </div>
                 </div>
               </div>
-            </div>
-            <div style="text-align: center; margin-top: 1.5rem">
-              <a
-                href="https://www.linkedin.com/in/gssriramofficial/details/education/"
-                target="_blank"
-                rel="noopener noreferrer"
-                style="
-                  text-decoration: none;
-                  color: #3b82f6;
-                  font-size: 0.875rem;
-                  font-weight: 600;
-                  display: inline-flex;
-                  align-items: center;
-                  gap: 5px;
-                "
-                ><svg width="14" height="14" viewBox="0 0 24 24" fill="#0A66C2" style="flex-shrink: 0">
-                  <path
-                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-                  /></svg
-                >See all on LinkedIn &rarr;</a
-              >
             </div>
           </section>
         </div>
@@ -1524,7 +1552,8 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
         <!-- LiFi), each with a live demo link and a GitHub repo link.      -->
         <!-- ============================================================ -->
         <div id="page-projects" class="page-content" style="display: none">
-          <h1 class="mb-8 font-bold text-center page-title" style="color: var(--text)">Projects</h1>
+          <h2 class="mb-8 font-bold text-center page-title" style="color: var(--text)">Projects</h2>
+          <p class="page-subtitle">Selected web, AI, and embedded systems builds.</p>
           <section
             class="section-card rounded-lg p-6"
             style="
@@ -1534,13 +1563,12 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
               border-left: 4px solid #3b82f6;
             "
           >
-            <h2 class="mb-4 font-bold" style="font-size: 1.5rem; color: #e5e5e5">Featured Projects</h2>
             <div class="space-y-6">
               <div class="exp-item">
                 <div class="flex items-start gap-3">
                   <div class="w-2 h-2 rounded-full mt-2 flex-shrink-0" style="background: #3b82f6"></div>
                   <div class="flex-1">
-                    <h3>&#127881; Festraa &ndash; Event Booking Website</h3><br />
+                    <h2>&#127881; Festraa &ndash; Event Booking Website</h2><br />
                     <span style="opacity: 0.9">Karpagam College of Engineering</span><br />
                     <span style="color: #6b7280; font-size: 0.875rem"
                       >Apr 2026 &middot; Associated with Karpagam College of Engineering</span
@@ -1549,7 +1577,11 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
                       A responsive event booking website with user auth, booking management, and a pastel UI. Built with
                       pure HTML, CSS &amp; JavaScript.
                     </p>
-                    <p style="margin-top: 0.35rem; color: #6b7280; font-size: 0.8rem">Skills: HTML, CSS, JavaScript</p>
+                    <div class="stack" aria-label="Tech stack">
+                      <span class="tech"><svg viewBox="0 0 24 24" fill="#E34F26" aria-hidden="true"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z" /></svg>HTML</span>
+                      <span class="tech"><svg viewBox="0 0 24 24" fill="#1572B6" aria-hidden="true"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53L18.59 4.414z" /></svg>CSS</span>
+                      <span class="tech"><svg viewBox="0 0 24 24" fill="#F7DF1E" aria-hidden="true"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z" /></svg>JavaScript</span>
+                    </div>
                     <div style="margin-top: 0.75rem; display: flex; gap: 0.6rem">
                       <a
                         href="https://gssriram9050.github.io/festraa/"
@@ -1590,7 +1622,7 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
                 <div class="flex items-start gap-3">
                   <div class="w-2 h-2 rounded-full mt-2 flex-shrink-0" style="background: #3b82f6"></div>
                   <div class="flex-1">
-                    <h3>&#128676; Traffic Flow Predictor &amp; Route Optimizer</h3><br />
+                    <h2>&#128676; Traffic Flow Predictor &amp; Route Optimizer</h2><br />
                     <span style="opacity: 0.9">Karpagam College of Engineering</span><br />
                     <span style="color: #6b7280; font-size: 0.875rem"
                       >Apr 2026 &middot; Associated with Karpagam College of Engineering</span
@@ -1600,9 +1632,13 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
                       incident tracking, and real-time map visualization using Flask, OpenStreetMap &amp; OSRM. Built
                       with Python, HTML, CSS &amp; JavaScript.
                     </p>
-                    <p style="margin-top: 0.35rem; color: #6b7280; font-size: 0.8rem">
-                      Skills: Python, HTML, CSS, JavaScript
-                    </p>
+                    <div class="stack" aria-label="Tech stack">
+                      <span class="tech"><svg viewBox="0 0 24 24" fill="#3776AB" aria-hidden="true"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z" /></svg>Python</span>
+                      <span class="tech"><svg viewBox="0 0 24 24" fill="#ECECEC" aria-hidden="true"><path d="M7.172 20.36c-.914-.72-1.89-1.41-2.556-2.38-1.402-1.712-2.482-3.694-3.22-5.777-.446-1.355-.6-2.808-1.174-4.11-.602-.944.103-1.978 1.138-2.28.46-.087 1.272-.522.293-.211-.878.644-.963-.585-.063-.662.615-.082.84-.585.63-1.037-.66-.43 1.6-.903.463-1.544C1.5 1.08 4.34.835 3.64 2.285 3.473 3.4 5.624 2.08 5.125 3.368c.507.619 1.9.14 1.865 1.009.74.05.993.672 1.687.72.72.325 2.022.58 2.266 1.39-.713.566-2.364-1.165-2.443.398.215 2.31.16 4.689 1.004 6.888.4 1.332 1.37 2.38 2.244 3.418.837 1.016 1.971 1.73 3.127 2.333 1.014.478 2.107.795 3.213.994.448-.343 1.24-1.617 1.938-1.08.033.604-1.388 1.263-.067 1.196.776-.234 1.314.6 1.953-.152.588.697 2.446-.446 2.027.98-.566.364-1.392.144-1.959.646-.935-.467-1.68.418-2.715.306a19.86 19.86 0 01-3.484.29c-1.912-.15-3.865-.214-5.684-.88-1.024-.297-2.023-.881-2.924-1.464zm1.615.7c1 .432 1.978.888 3.074 1.026 1.74.24 3.537.614 5.283.274-.79-.357-1.608.14-2.395-.255-.944.203-1.957-.052-2.917-.177-1.092-.486-2.27-.82-3.291-1.452-1.277-.466.66.598 1.005.685.798.453-.877-.233-1.114-.421-.668-.375-.754-.297-.066.084.139.08.276.166.42.235zm-1.904-1.346c.97.359-.004-.682-.45-.622-.196-.341-.751-.557-.36-.74-.704.244-.737-.93-1.07-.763-.744-.235-.29-1.07-1.176-1.58-.081-.54-.882-1.008-1.138-1.822-.113-.416-.905-1.613-.418-.5.414 1.072 1.143 1.99 1.75 2.907.47.873 1.027 1.786 1.885 2.33.29.278.568.703.977.79zM4.09 16.647c.033-.146.177.317 0 0zm3.954 3.497c.215-.096-.31-.12 0 0zm.526.192c-.054-.265-.24.148 0 0zm.66.275c.312-.3-.484-.188 0 0zm1.127.63c.191-.282-.61-.107 0 0zM8.19 19.728c.487-.315-.63-.004 0 0zm.494.246c-.014-.166-.176.075 0 0zm2.47 1.542c.397.25 2.32.55 1.115.103-.2.042-2.23-.574-1.116-.103zm-3.921-3.054c-.04-.167-.616-.185 0 0zm1.15.67c.3-.21-.621-.16 0 0zm.966.593c.43-.162-.696-.163 0 0zm-2.584-1.773c.466.358 1.88.046.714-.213-.53-.283-1.727-.476-.912.17zm3.24 1.978c.193-.33-.815-.19 0 0zm-.984-.783c1.14.323-.958-.72-.281-.118l.15.068.13.05zm1.973 1.14c1.08.01-.975-.147 0 0zm-4.644-2.96c-.042-.2-.266.018 0 0zm6.47 3.985c.028-.363-.353.27 0 0zm-4.63-2.856c-.064-.191-.336-.008 0 0zm-1.738-1.254c.62-.037-.848-.273 0 0zm-2.06-1.332c-.077-.297-.674-.534 0 0zm5.407 3.435c-.114-.13-.054.028 0 0zm3.366 2.065c-.01-.197-.183.075 0 0zm-3.664-2.373c.06-.255-.528-.077 0 0zm-2.506-1.592c.46-.05-.74-.311 0 0zm4.241 2.637c.718-.285-.7-.14 0 0zM9.03 18.545c.827.106-.985-.563-.181-.06zm2.876 1.768c.773-.462.518 1.082 1.311.13.782-.57-.675.707.29.103.696-.467 1.726.22 2.376.445.468-.023.923.405 1.403.145.923-.25-1.806-.37-1.09-.81-.845.245-1.47-.294-1.885-.835-.948-.22-2.044-.703-2.517-1.542-.192-.315.28.044-.166-.47-.57-.508-.856-1.085-1.24-1.702-.457-.244-.51-.963-.557-.024.004-.593-.553-.992-.688-.826-.002-.571.595-.285.176-.707-.09-.592-.386-1.21-.475-1.877-.138-.322-.02-1.011-.473-.282-.165.77-.055-.947.202-.38.337-.58-.12-.51-.14-.43.22-.488.14-1.18-.057-.916.117-.517.185-1.902-.175-1.656.218-.54.414-2.473-.534-1.736-.384.005-1.048.14-1.363.296.986.543-.1.196-.5.11-.052.502-.45.285-.946.29.793.098-.386.81-.841.534-.59.282.51.987.012 1.205.06.328-.905-.12-.83.64-.573-.241-.078.9.209.514.975.264.686.866.71 1.437-.158.333-.784-.783-.14-.731-.507-.827-.561-.3-.984.085-.1.028 1.079.547.34.803.65.1.668.67.8 1.03.39.407.31-.45.779.04-.296-.436-1.567-1.228-.544-.974-.005-.44-.185-.793.129-.784.31-.562-.325 1.387.375.672.193-.085.24-.563.59.045.505.498.182.858-.531.403.127.433.954.587.799 1.265.165.595.395.376.596.342.158.578.247.153.255-.123.72.155.552.58.778.88.497.224-.712-1.522.142-.526.898.81.337 1.15-.47 1.02.51-.041.675.69 1.313.664.582.277.975 1.34-.027.897-.348-.313-1.58-.7-.573-.104.929.43 1.665.688 2.561 1.227.64.458.918.982 1.16 1.086-.538.257-1.623-.206-.817-.348-.503-.091-1.068-.345-.587.28.41.343 1.45.306 1.637.345-.159.348-.43.376.006.403-.486.26.156.3.201.448zm-.994-2.808c-.296-.31-.373-.89-.053-.385.164.066.525.947.053.385zm3.238 2.057c.185-.011.006.14 0 0zm-3.706-2.816c-.01-.468.107.36 0 0zm-.322-.433c-.372-.72.47.204 0 0zm-3.9-2.692c.219-.06.108.374 0 0zm3.104 1.682c.134-.504.158.424 0 0zm-2.192-1.525c-.155-.278.323.26 0 0zm1.882.604c-.352-.79.25-.432.078.13zM5.77 12.217c-.158-.26-.418-1.02-.334-1.252.076.378.804 1.627.357.518-.494-.93.59.302.702.534.05.23-.305-.063-.064.478-.44-.617-.26.34-.661-.278zm-1.003-.691c.04-.603.23.413 0 0zm.45.155c.216-.455.366.634 0 0zm-1.084-.84c-.374-.37-.644-.713.017-.23.255.01-.566-.778.06-.25.66.12.327 1.082-.077.48zm.57-.015c.217-.215.115.212 0 0zm.35.113c-.328-.617.4.258 0 0zm-.697-.667c-1.086-.966 1.365.506.177.18zm3.11 1.808c-.47-.282-.123-1.984.037-.82.457-.148-.025.6.315.594-.053.473-.206.643-.35.226zm1.15.68c.048-.513.099.35 0 0zm-.2-.198c.054-.22.007.258 0 0zM4.57 9.955c-.697-.963 2.027.973.447.244-.165-.043-.364-.06-.447-.244zm2.216 1.175c-.066-.81.147.134 0 0zm1.682 1.079c.13-.462.01.305 0 0zM4.676 9.587c.415-.088 1.718.729.52.234-.132-.148-.416-.08-.52-.234zm3.56 1.775c.044-.83.248-.495.002.118zM4.985 9.299c.169-.248-.45-1.12.089-.313.232.185.672.31.283.387.61.539-.15.146-.372-.074zm3.075 1.804c.117-.944.103.553 0 0zM4.632 8.427c.129-.055.068.172 0 0zm.802.478c.206-.434.38.483 0 0zm2.263 1.259c-.002-.167.043.242 0 0zm-.131-.29c-.314-.776.292.41 0 0zm-.193-.51c-.053-.32.18.404 0 0zm.314-.51c-.216-.38.272-1.673.326-.87-.227.625-.065.975.093.136.293-.66-.063 1.303-.42.735zm.322-1.923c.094-.115.02.139 0 0zM7.47 17.544c-.128-.111.016.07 0 0zm1.11.56c.615.16.612-.095.055-.17-.3-.28-1.246-.575-.4-.035.057.142.235.139.344.206zM6.389 16.65c.34.253 1.28.719.484.096.269-.312-.514-.478-.254-.686-.66-.404-.52-.368-.058-.356-.794-.354.114-.328.07-.51-.305-.06-1.52-.54-.804.04-.726-.37-.173.138-.392.084-.743-.202.66.565-.118.375.425.337 1.146.864.18.357-.128.183.69.46.892.6zm1.16.667c1.41.454-.691-.556 0 0zm5.94 3.598c.02-.28-.193.24 0 0zm.611.257c.325-.315.013.503.54-.077.005-.415-.017-.66-.606-.156-.162.09-.234.473.066.233zm-9.692-6.087c-.1-.393-.7-.39 0 0zm.652.428c-.242-.402-.864-.364 0 0zm3.71 2.237c.362.32 1.662.236.44.04-.182-.27-1.151-.204-.44-.04zm5.097 3.149c.558-.468-.54.208 0 0zm1.16.796c.003-.15-.24.066 0 0zm.001-.21c.617-.654-.598.039 0 0zM2.805 13.743c-.526-.75-.327-1.088-.835-1.7-.096-.47-.87-1.533-.4-.406.43.659.558 1.679 1.235 2.106zm12.03 7.534c1.135-.734-.466-.32 0 0zm.866.34c.57-.488-.36-.102 0 0zM4.215 14.255c.163-.242-.42-.031 0 0zm11.305 7.129c.551-.355-.126-.3-.1.032zm-7.47-4.71c-.02-.24-.291.02 0 0zm.46.267c-.145-.297-.224.047 0 0zm7.894 4.684c.705-.51-.428-.098-.148.096zm-.27-.13c.574-.482-.607.213 0 0zm1.38.918c.386-.258-.469-.083 0 0zM4.57 14.08c.517.116 2.066 1.274 1.152.08-.468-.138-.187-1.283-.665-1.08.32.535.264.763-.41.426-.845-.413-.474.204-.31.374-.224.052.299.196.233.2zm-2.356-1.86c.092-.383-.853-2.107-.446-.864.146.26.13.754.446.864zm4.324 2.666c-.266-.223-.013-.032 0 0zm.656.152c0-.405-.725-.164 0 0zm5.681 3.583c-.108-.278-.428-.006 0 0zm.273.199c-.04-.155-.157.03 0 0zM15.4 20.24c.216-.16-.27-.02 0 0zM3.39 12.52c.62-.24-.664-.17 0 0zm8.984 5.662c-.007-.401-.395.1 0 0zm-9.23-6.231c.399-.135-.367-.09 0 0zm1.156.56c-.007-.133-.122.05 0 0zm14.09 8.64c.512-.104 1.678.26 1.866-.136-.62-.015-2.15-.438-2.222.1l.136.023.22.013zM4.667 12.603c.009-.407-.317-.015 0 0zM1.63 10.495c-.138-.775-.525-.118 0 0zm.724.182c.009-.25-.663-.224 0 0zm.414.203c-.12-.097-.094.122 0 0zm2.605 1.67c.122-.112-.29-.083 0 0zm-2.88-2.128c-.07-.585-.84-.088 0 0zm-1.486-.964c-.02-.27-.144.102 0 0zm.22-.167c-.035-.32-.19.04 0 0zm1.22.729c.518-.203-.94-.42-.104-.04zm16.334 10.089c.33-.303-.42-.094 0 0zm1.974 1.023c.132-.392-.334.05 0 0zM2.573 9.38c.055-.38-.41.075 0 0zM.837 8.218c-.093-.535-.08-1.474.812-1.156-1.191.236.824 1.48.57.498.5.024.98-.296.716.19.987-.11 1.67-.964 2.624-.845.742-.098 1.554-.172 2.354-.471.658-.048 1.29-.756.93-1.175-.896-.076-1.835.036-2.827.233-1.098.228-2.096.662-3.205.849-1.08.145.217.4-.092.456-.564.196.672.328-.073.534-.46-.088-.94-.246-.743-.73-1.035.133-1.945.563-1.127 1.616h.06zm2.494-1.27c.243-.894 1.3.735.398.118-.108-.08-.285-.146-.398-.12zm.047-.434c.35-.26.186.146 0 0zm.445.008c.032-.411 1.018.218.163.148zm.608-.245c.222-.26.064.23 0 0zm.156-.104c.37-.444 2.095-.283.832-.043-.338-.255-.598.15-.832.043zm2.25-.347c-.055-1.214 1.119.432 0 0zm.64-.004c.233-.612.906-.245.108-.123.017.065-.024.316-.108.123zM2.322 9.067c.697-.427-.741-.37 0 0zm.515.144c.245-.26-.531-.106 0 0zm-1.52-1.08c.399-.305-.471-.116 0 0zm20.602 12.89c.012-.355-.304.16 0 0zm-2.093-1.43c.06-.408-.27.037 0 0zm2.67 1.568c.557 0 1.688-.173.475-.173-.19.03-1.109.024-.476.173zM3.29 8.959c.45-.03.706-.497-.087-.47-1.23-.127 1.084.42-.158.264-.167.11.236.237.245.207zm.398.202c-.048-.29-.14.154 0 0zm.47-1.257c.197-.243-.27-.065 0 0zm-1.5-2.508c.806-.274 1.907-.581 2.287.135-.387-.466-.156-.924.21-.243.516.689.775-.313.438-.545.383.476.819.7.257.03.61-.734-1.223.097-1.64.088-.2.09-2.071.477-1.551.535zm.472-.903c.46-.347 1.588.206.864-.345-.07-.062-1.586.418-.864.345zm1.674.069c.538.013-.231-.722.409-.39-.105-.343-.746-.407-1.06-.544-.176.314.36.938.65.934zm-1.38-1.52c.186-.252-.326.128 0 0zm.684.164c.866-.115-.22-.373-.174-.01zm-1.277-1c-.61-.796 1.146.134.527-.7-.522-.415-1.023.468-.527.7zm7.824 4.215c.28-.496-1.155-.668-.188-.175.09.03.07.21.188.175z" /></svg>Flask</span>
+                      <span class="tech"><svg viewBox="0 0 24 24" fill="#E34F26" aria-hidden="true"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z" /></svg>HTML</span>
+                      <span class="tech"><svg viewBox="0 0 24 24" fill="#1572B6" aria-hidden="true"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53L18.59 4.414z" /></svg>CSS</span>
+                      <span class="tech"><svg viewBox="0 0 24 24" fill="#F7DF1E" aria-hidden="true"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z" /></svg>JavaScript</span>
+                    </div>
                     <div style="margin-top: 0.75rem; display: flex; gap: 0.6rem">
                       <a
                         href="https://gssriram9050.github.io/traffic-flow/"
@@ -1643,7 +1679,7 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
                 <div class="flex items-start gap-3">
                   <div class="w-2 h-2 rounded-full mt-2 flex-shrink-0" style="background: #3b82f6"></div>
                   <div class="flex-1">
-                    <h3>&#128161; LiFi Communication System</h3><br />
+                    <h2>&#128161; LiFi Communication System</h2><br />
                     <span style="opacity: 0.9">Karpagam College of Engineering</span><br />
                     <span style="color: #6b7280; font-size: 0.875rem"
                       >Mar 2026 &middot; Associated with Karpagam College of Engineering</span
@@ -1653,7 +1689,10 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
                       an LDR sensor and reconstructed through the Arduino Serial Monitor. Built with C++ &amp; Arduino
                       UNO.
                     </p>
-                    <p style="margin-top: 0.35rem; color: #6b7280; font-size: 0.8rem">Skills: Arduino, C++</p>
+                    <div class="stack" aria-label="Tech stack">
+                      <span class="tech"><svg viewBox="0 0 24 24" fill="#ECECEC" aria-hidden="true"><path d="M22.394 6c-.167-.29-.398-.543-.652-.69L12.926.22c-.509-.294-1.34-.294-1.848 0L2.26 5.31c-.508.293-.923 1.013-.923 1.6v10.18c0 .294.104.62.271.91.167.29.398.543.652.69l8.816 5.09c.508.293 1.34.293 1.848 0l8.816-5.09c.254-.147.485-.4.652-.69.167-.29.27-.616.27-.91V6.91c.003-.294-.1-.62-.268-.91zM12 19.11c-3.92 0-7.109-3.19-7.109-7.11 0-3.92 3.19-7.11 7.11-7.11a7.133 7.133 0 016.156 3.553l-3.076 1.78a3.567 3.567 0 00-3.08-1.78A3.56 3.56 0 008.444 12 3.56 3.56 0 0012 15.555a3.57 3.57 0 003.08-1.778l3.078 1.78A7.135 7.135 0 0112 19.11zm7.11-6.715h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79zm2.962 0h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79z" /></svg>C++</span>
+                      <span class="tech"><svg viewBox="0 0 24 24" fill="#00878F" aria-hidden="true"><path d="M18.087 6.146c-.3 0-.607.017-.907.069-2.532.367-4.23 2.239-5.18 3.674-.95-1.435-2.648-3.307-5.18-3.674a6.49 6.49 0 0 0-.907-.069C2.648 6.146 0 8.77 0 12s2.656 5.854 5.913 5.854c.3 0 .607-.017.916-.069 2.531-.376 4.23-2.247 5.18-3.683.949 1.436 2.647 3.307 5.18 3.683.299.043.607.069.915.069C21.344 17.854 24 15.23 24 12s-2.656-5.854-5.913-5.854zM6.53 15.734a3.837 3.837 0 0 1-.625.043c-2.148 0-3.889-1.7-3.889-3.777 0-2.085 1.749-3.777 3.898-3.777.208 0 .416.017.624.043 2.39.35 3.847 2.768 4.347 3.734-.508.974-1.974 3.384-4.355 3.734zm11.558.043c-.208 0-.416-.017-.624-.043-2.39-.35-3.856-2.768-4.347-3.734.491-.966 1.957-3.384 4.347-3.734.208-.026.416-.043.624-.043 2.149 0 3.89 1.7 3.89 3.777 0 2.085-1.75 3.777-3.89 3.777zm1.65-4.404v1.134h-1.205v1.182h-1.156v-1.182H16.17v-1.134h1.206V10.19h1.156v1.183h1.206zM4.246 12.498H7.82v-1.125H4.245v1.125z" /></svg>Arduino</span>
+                    </div>
                     <div style="margin-top: 0.75rem; display: flex; gap: 0.6rem">
                       <a
                         href="https://gssriram9050.github.io/lifi/"
@@ -1690,271 +1729,23 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
                   </div>
                 </div>
               </div>
-            <div class="exp-item"><div class="flex items-start gap-3"><div class="w-2 h-2"></div><div class="flex-1"><h3>FormFlow</h3><p>Custom form builder embedded into the GDGoC KCE TechXmas 2026 portal.</p></div></div></div><div class="exp-item"><div class="flex items-start gap-3"><div class="w-2 h-2"></div><div class="flex-1"><h3>VaniEdge</h3><p>Round 2 submission for a Nov 2026 build challenge.</p></div></div></div><div class="exp-item"><div class="flex items-start gap-3"><div class="w-2 h-2"></div><div class="flex-1"><h3>SocraticSaathi</h3><p>AI study buddy built for the Gemini for Bharat Challenge (Dec 2026, Education – Student track).</p></div></div></div><div class="exp-item"><div class="flex items-start gap-3"><div class="w-2 h-2"></div><div class="flex-1"><h3>Marketing Budget Allocation AI Agent</h3><p>Python and LLM agent built for HackerRank’s 24-hour Orchestrate AI hackathon (Dec 2026).</p></div></div></div><div class="exp-item"><div class="flex items-start gap-3"><div class="w-2 h-2"></div><div class="flex-1"><h3>Sandboxed Tool-Calling AI Agent</h3><p>FastAPI + NVIDIA NIM (nvidia/nemotron-3.5-lightning-30b-a3b) workspace with file management and Python execution (Dec 2026).</p></div></div></div></div>
-            <div style="text-align: center; margin-top: 1.5rem">
-              <a
-                href="https://www.linkedin.com/in/gssriramofficial/details/projects/"
-                target="_blank"
-                rel="noopener noreferrer"
-                style="
-                  text-decoration: none;
-                  color: #3b82f6;
-                  font-size: 0.875rem;
-                  font-weight: 600;
-                  display: inline-flex;
-                  align-items: center;
-                  gap: 5px;
-                "
-                ><svg width="14" height="14" viewBox="0 0 24 24" fill="#0A66C2" style="flex-shrink: 0">
-                  <path
-                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-                  /></svg
-                >See all on LinkedIn &rarr;</a
-              >
-            </div>
-          </section>
-        <section
-            class="mb-10 section-card rounded-lg p-6"
-            style="
-              border-left: 4px solid #3b82f6;
-              background-color: #1a1a1a;
-              border: 1px solid rgba(107, 114, 128, 0.12);
-              border-left: 4px solid #3b82f6;
-            "
-          >
-            <h2 id="skills-title" class="mb-4 font-bold" style="font-size: 1.5rem; color: #e5e5e5">Top Skills</h2>
-            <div id="skills-container" class="flex flex-wrap gap-3">
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >Data Structures and Algorithms (DSA)</span
-              >
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >Python</span
-              >
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >JavaScript</span
-              >
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >C++</span
-              >
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >C</span
-              >
-            </div>
-          </section>
-          <section
-            class="mb-10 section-card rounded-lg p-6"
-            style="
-              border-left: 4px solid #3b82f6;
-              background-color: #1a1a1a;
-              border: 1px solid rgba(107, 114, 128, 0.12);
-              border-left: 4px solid #3b82f6;
-            "
-          >
-            <h2 id="basic-skills-title" class="mb-4 font-bold" style="font-size: 1.5rem; color: #e5e5e5">Skills</h2>
-            <div id="basic-skills-container" class="flex flex-wrap gap-3">
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >Java</span
-              >
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >SQL</span
-              >
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >HTML</span
-              >
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >CSS</span
-              >
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >Bootstrap</span
-              >
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >MySQL</span
-              >
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >MongoDB</span
-              >
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >Oracle</span
-              >
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >Graph Algorithms</span
-              >
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >Object-Oriented Programming</span
-              >
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >Problem Solving</span
-              >
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >AWS</span
-              >
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >Git</span
-              >
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >GitHub</span
-              >
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >VS Code</span
-              >
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >Artificial Intelligence</span
-              >
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >Prompt Engineering</span
-              >
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >Data Science</span
-              >
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >Pandas</span
-              >
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >Power BI</span
-              >
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >Figma</span
-              >
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >Canva</span
-              >
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >Graphic Design</span
-              >
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >Embedded Systems</span
-              >
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >Arduino</span
-              >
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >Internet of Things (IoT)</span
-              >
-              <span
-                class="skill-badge px-4 py-2 rounded-lg font-medium"
-                style="background-color: #3b82f620; color: #3b82f6; font-size: 14px; border: 1px solid #3b82f640"
-                >Cybersecurity</span
-              >
-            </div>
-            <div style="text-align: center; margin-top: 1.5rem">
-              <a
-                href="https://www.linkedin.com/in/gssriramofficial/details/skills/"
-                target="_blank"
-                rel="noopener noreferrer"
-                style="
-                  text-decoration: none;
-                  color: #3b82f6;
-                  font-size: 0.875rem;
-                  font-weight: 600;
-                  display: inline-flex;
-                  align-items: center;
-                  gap: 5px;
-                "
-                ><svg width="14" height="14" viewBox="0 0 24 24" fill="#0A66C2" style="flex-shrink: 0">
-                  <path
-                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-                  /></svg
-                >See all on LinkedIn &rarr;</a
-              >
-            </div>
-          </section>
-          <section
-            class="mb-10 section-card rounded-lg p-6 text-center"
-            style="
-              border-left: 4px solid #3b82f6;
-              background-color: #1a1a1a;
-              border: 1px solid rgba(107, 114, 128, 0.12);
-              border-left: 4px solid #3b82f6;
-            "
-          >
-            <h2 id="languages-title" class="mb-4 font-bold" style="font-size: 1.5rem; color: #e5e5e5">Languages</h2>
-            <div id="languages-container" class="space-y-2">
-              <p class="lang-item" style="font-size: 16px; color: #e5e5e5">
-                <strong>Tamil</strong> - Native or Bilingual
-              </p>
-              <div
-                class="lang-item flex items-center justify-center gap-2 flex-wrap"
-                style="font-size: 16px; color: #e5e5e5"
-              >
-                <span
-                  ><strong>English</strong> - Professional Working &middot; Duolingo Score: <strong>129</strong></span
-                >
-                <a
-                  href="https://www.duolingo.com/profile/gssriram"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style="display: inline-flex; align-items: center; gap: 4px; text-decoration: none; color: #3b82f6"
-                >
-                  <img
-                    src="https://d35aaqx5ub95lt.cloudfront.net/favicon.ico"
-                    alt="Duolingo"
-                    style="width: 16px; height: 16px; background: transparent"
-                  />See on Duolingo
-                </a>
-              </div>
-            </div>
+            <div class="exp-item"><div class="flex items-start gap-3"><div class="w-2 h-2"></div><div class="flex-1"><h2>FormFlow</h2><p>Custom form builder embedded into the GDGoC KCE TechXmas 2026 portal.</p>
+                    <div class="stack" aria-label="Tech stack">
+                      <span class="tech"><svg viewBox="0 0 24 24" fill="#9B9B9B" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15 15 0 0 0-1.3-3.4A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8 8 0 0 1 0-4h3.4a17 17 0 0 0 0 4zm.8 2h3a15 15 0 0 0 1.3 3.4A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.3-3.4A15 15 0 0 0 8.1 8zM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a15 15 0 0 1 0-4h4.6a15 15 0 0 1 0 4zm.3 5.4a15 15 0 0 0 1.3-3.4h3a8 8 0 0 1-4.3 3.4zM16.3 14a17 17 0 0 0 0-4h3.4a8 8 0 0 1 0 4z" /></svg>Web</span>
+                    </div></div></div></div><div class="exp-item"><div class="flex items-start gap-3"><div class="w-2 h-2"></div><div class="flex-1"><h2>VaniEdge</h2><p>Round 2 submission for a Nov 2026 build challenge.</p></div></div></div><div class="exp-item"><div class="flex items-start gap-3"><div class="w-2 h-2"></div><div class="flex-1"><h2>SocraticSaathi</h2><p>AI study buddy built for the Gemini for Bharat Challenge (Dec 2026, Education – Student track).</p>
+                    <div class="stack" aria-label="Tech stack">
+                      <span class="tech"><svg viewBox="0 0 24 24" fill="#9B9B9B" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" /></svg>AI</span>
+                    </div></div></div></div><div class="exp-item"><div class="flex items-start gap-3"><div class="w-2 h-2"></div><div class="flex-1"><h2>Marketing Budget Allocation AI Agent</h2><p>Python and LLM agent built for HackerRank’s 24-hour Orchestrate AI hackathon (Dec 2026).</p>
+                    <div class="stack" aria-label="Tech stack">
+                      <span class="tech"><svg viewBox="0 0 24 24" fill="#3776AB" aria-hidden="true"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z" /></svg>Python</span>
+                      <span class="tech"><svg viewBox="0 0 24 24" fill="#9B9B9B" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" /></svg>LLM</span>
+                    </div></div></div></div><div class="exp-item"><div class="flex items-start gap-3"><div class="w-2 h-2"></div><div class="flex-1"><h2>Sandboxed Tool-Calling AI Agent</h2><p>FastAPI + NVIDIA NIM (nvidia/nemotron-3.5-lightning-30b-a3b) workspace with file management and Python execution (Dec 2026).</p>
+                    <div class="stack" aria-label="Tech stack">
+                      <span class="tech"><svg viewBox="0 0 24 24" fill="#009688" aria-hidden="true"><path d="M12 .0387C5.3729.0384.0003 5.3931 0 11.9988c-.001 6.6066 5.372 11.9628 12 11.9625 6.628.0003 12.001-5.3559 12-11.9625-.0003-6.6057-5.3729-11.9604-12-11.96m-.829 5.4153h7.55l-7.5805 5.3284h5.1828L5.279 18.5436q2.9466-6.5444 5.892-13.0896" /></svg>FastAPI</span>
+                      <span class="tech"><svg viewBox="0 0 24 24" fill="#3776AB" aria-hidden="true"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z" /></svg>Python</span>
+                      <span class="tech"><svg viewBox="0 0 24 24" fill="#76B900" aria-hidden="true"><path d="M8.948 8.798v-1.43a6.7 6.7 0 0 1 .424-.018c3.922-.124 6.493 3.374 6.493 3.374s-2.774 3.851-5.75 3.851c-.398 0-.787-.062-1.158-.185v-4.346c1.528.185 1.837.857 2.747 2.385l2.04-1.714s-1.492-1.952-4-1.952a6.016 6.016 0 0 0-.796.035m0-4.735v2.138l.424-.027c5.45-.185 9.01 4.47 9.01 4.47s-4.08 4.964-8.33 4.964c-.37 0-.733-.035-1.095-.097v1.325c.3.035.61.062.91.062 3.957 0 6.82-2.023 9.593-4.408.459.371 2.34 1.263 2.73 1.652-2.633 2.208-8.772 3.984-12.253 3.984-.335 0-.653-.018-.971-.053v1.864H24V4.063zm0 10.326v1.131c-3.657-.654-4.673-4.46-4.673-4.46s1.758-1.944 4.673-2.262v1.237H8.94c-1.528-.186-2.73 1.245-2.73 1.245s.68 2.412 2.739 3.11M2.456 10.9s2.164-3.197 6.5-3.533V6.201C4.153 6.59 0 10.653 0 10.653s2.35 6.802 8.948 7.42v-1.237c-4.84-.6-6.492-5.936-6.492-5.936z" /></svg>NVIDIA NIM</span>
+                      <span class="tech"><svg viewBox="0 0 24 24" fill="#9B9B9B" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" /></svg>LLM</span>
+                    </div></div></div></div></div>
           </section>
         </div>
 
@@ -1967,7 +1758,8 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
         <!-- Solving (Matiks).                                              -->
         <!-- ============================================================ -->
         <div id="page-technical-profiles" class="page-content" style="display: none">
-          <h1 class="mb-8 font-bold text-center page-title" style="color: var(--text)">Profiles</h1>
+          <h2 class="mb-8 font-bold text-center page-title" style="color: var(--text)">Profiles</h2>
+          <p class="page-subtitle">Competitive programming judges, developer profiles, and community hubs.</p>
           <div class="cert-controls profile-controls"><div class="row"><input id="profile-search" type="search" placeholder="Search profiles or platforms..." aria-label="Search profiles or platforms"><button type="button" id="profile-clear">Clear</button></div><div id="profile-tabs"><button type="button" data-t="">All</button><button type="button" data-t="engineering">Professional &amp; Engineering</button><button type="button" data-t="coding">Competitive Programming</button><button type="button" data-t="credentials">Credentials &amp; Hackathons</button><button type="button" data-t="research">Research &amp; Writing</button><button type="button" data-t="portfolios">Portfolios &amp; Hubs</button><button type="button" data-t="games">Chess &amp; Puzzles</button><button type="button" data-t="social">Social &amp; Communities</button></div><progress id="profile-progress" max="1" value="1"></progress><span id="profile-count"></span></div>
           <section class="section-card profile-group rounded-lg p-6 mb-6" data-cat="engineering">
             <h2 class="mb-4 font-bold">Professional &amp; Engineering</h2>
@@ -2048,7 +1840,8 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
         </div>
 
         <div id="page-work-experience" class="page-content" style="display: none">
-          <h1 class="mb-8 font-bold text-center page-title" style="color: #e5e5e5">Experience</h1>
+          <h2 class="mb-8 font-bold text-center page-title" style="color: #e5e5e5">Experience</h2>
+          <p class="page-subtitle">Internships, open-source contributions, and campus leadership.</p>
           <section
             class="section-card rounded-lg p-6"
             style="
@@ -2079,13 +1872,12 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
                       "
                       >Leadership</span
                     ><br />
-                    <h3>Google Student Ambassador</h3><br />
-                    <span style="opacity: 0.9">Google Student Ambassador</span><br />
+                    <h2>Google Student Ambassador</h2><br />
                     <span style="color: #6b7280; font-size: 0.875rem">Nov 2026 - Present &middot; Coimbatore</span>
                     <p>Running Study Notebook and Game On Night campus sessions.</p>
                   </div>
                 </div>
-              </div><div class="exp-item"><div class="flex items-start gap-3"><div class="w-2 h-2"></div><div class="flex-1"><span class="exp-badge">Internship</span><h3>Infosys Springboard</h3><span class="sub">Python Developer Intern (Batch 5)</span><span class="sub">Nov 2026 – Present · Remote</span><p>8-week Virtual Internship 7.0 building a Dynamic Workflow Automation System using a Digital Data Collection Framework.</p></div></div></div><div class="exp-item"><div class="flex items-start gap-3"><div class="w-2 h-2"></div><div class="flex-1"><span class="exp-badge">Internship</span><h3>Excelerate</h3><span class="sub">Prompt Engineering Research &amp; Integration Remote Intern</span><span class="sub">Dec 2026 – Present · Remote</span><p>Evaluating AI tools and designing structured prompts.</p></div></div></div><div class="exp-item"><div class="flex items-start gap-3"><div class="w-2 h-2"></div><div class="flex-1"><span class="exp-badge">Leadership</span><h3>Google Developer Groups on Campus (GDGoC) KCE</h3><span class="sub">Core Team Member</span><p>Co-organized TechXmas 2026 and customized and embedded FormFlow into the event portal.</p></div></div></div><div class="exp-item">
+              </div><div class="exp-item"><div class="flex items-start gap-3"><div class="w-2 h-2"></div><div class="flex-1"><span class="exp-badge">Internship</span><h2>Infosys Springboard</h2><span class="sub">Python Developer Intern (Batch 5)</span><span class="sub">Nov 2026 – Present · Remote</span><p>8-week Virtual Internship 7.0 building a Dynamic Workflow Automation System using a Digital Data Collection Framework.</p></div></div></div><div class="exp-item"><div class="flex items-start gap-3"><div class="w-2 h-2"></div><div class="flex-1"><span class="exp-badge">Internship</span><h2>Excelerate</h2><span class="sub">Prompt Engineering Research &amp; Integration Remote Intern</span><span class="sub">Dec 2026 – Present · Remote</span><p>Evaluating AI tools and designing structured prompts.</p></div></div></div><div class="exp-item"><div class="flex items-start gap-3"><div class="w-2 h-2"></div><div class="flex-1"><span class="exp-badge">Leadership</span><h2>Google Developer Groups on Campus (GDGoC) KCE</h2><span class="sub">Core Team Member</span><p>Co-organized TechXmas 2026 and customized and embedded FormFlow into the event portal.</p></div></div></div><div class="exp-item">
                 <div class="flex items-start gap-3">
                   <div class="w-2 h-2 rounded-full mt-2 flex-shrink-0" style="background: #3b82f6"></div>
                   <div class="flex-1">
@@ -2105,7 +1897,7 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
                       "
                       >Open Source Contribution</span
                     ><br />
-                    <h3>Notepad++</h3><br />
+                    <h2>Notepad++</h2><br />
                     <span style="opacity: 0.9">Open Source Contributor</span><br />
                     <span style="color: #6b7280; font-size: 0.875rem">Jun 2026 - Present</span>
                     <p style="margin-top: 0.5rem; color: #a3a3a3; font-size: 0.9rem; line-height: 1.5">
@@ -2174,7 +1966,7 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
                       "
                       >Leadership</span
                     ><br />
-                    <h3>Unstop</h3><br />
+                    <h2>Unstop</h2><br />
                     <span style="opacity: 0.9">Campus Champion</span><br />
                     <span style="color: #6b7280; font-size: 0.875rem">Aug 2026 - Present</span>
                     <p style="margin-top: 0.5rem; color: #a3a3a3; font-size: 0.9rem; line-height: 1.5">
@@ -2202,7 +1994,7 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
                       "
                       >Leadership</span
                     ><br />
-                    <h3>Internshala</h3><br />
+                    <h2>Internshala</h2><br />
                     <span style="opacity: 0.9">Student Partner</span><br />
                     <span style="color: #6b7280; font-size: 0.875rem">Aug 2026 - Present</span>
                     <p style="margin-top: 0.5rem; color: #a3a3a3; font-size: 0.9rem; line-height: 1.5">
@@ -2231,7 +2023,7 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
                       "
                       >Community</span
                     ><br />
-                    <h3>Red Hat Open Source Club &ndash; Karpagam College of Engineering</h3><br />
+                    <h2>Red Hat Open Source Club &ndash; Karpagam College of Engineering</h2><br />
                     <span style="opacity: 0.9">Member</span><br />
                     <span style="color: #6b7280; font-size: 0.875rem">Aug 2026 - Present</span>
                     <p style="margin-top: 0.5rem; color: #a3a3a3; font-size: 0.9rem; line-height: 1.5">
@@ -2261,7 +2053,7 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
                       "
                       >Community</span
                     ><br />
-                    <h3>AWS Student Builder Group &ndash; Karpagam College of Engineering</h3><br />
+                    <h2>AWS Student Builder Group &ndash; Karpagam College of Engineering</h2><br />
                     <span style="opacity: 0.9">Member</span><br />
                     <span style="color: #6b7280; font-size: 0.875rem">Jan 2026 - Present</span>
                     <p style="margin-top: 0.5rem; color: #a3a3a3; font-size: 0.9rem; line-height: 1.5">
@@ -2271,27 +2063,6 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
                   </div>
                 </div>
               </div></div>
-            <div style="text-align: center; margin-top: 1.5rem">
-              <a
-                href="https://www.linkedin.com/in/gssriramofficial/details/experience/"
-                target="_blank"
-                rel="noopener noreferrer"
-                style="
-                  text-decoration: none;
-                  color: #3b82f6;
-                  font-size: 0.875rem;
-                  font-weight: 600;
-                  display: inline-flex;
-                  align-items: center;
-                  gap: 5px;
-                "
-                ><svg width="14" height="14" viewBox="0 0 24 24" fill="#0A66C2" style="flex-shrink: 0">
-                  <path
-                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-                  /></svg
-                >See all on LinkedIn &rarr;</a
-              >
-            </div>
           </section>
         </div>
 
@@ -2305,30 +2076,10 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
         <!-- nav.                                                          -->
         <!-- ============================================================ -->
         <div id="page-certifications-detail" class="page-content" style="display: none">
-          <h1 class="mb-8 font-bold text-center page-title" style="color: var(--text)">Certificates</h1>
+          <h2 class="mb-8 font-bold text-center page-title" style="color: var(--text)">Certificates</h2>
+          <p class="page-subtitle">Verified credentials across cloud, programming, and professional skills.</p>
           <div class="cert-controls"><div class="row"><input id="cert-search" type="search" placeholder="Search certificates" aria-label="Search certificates"><button type="button" id="cert-clear">Clear</button></div><div id="cert-tabs"><button type="button" data-t="">All</button><button type="button" data-t="gov">Gov &amp; Major</button><button type="button" data-t="pro">Technical</button><button type="button" data-t="skills">Additional</button><button type="button" data-t="other">Other</button></div><progress id="cert-progress" max="1" value="1"></progress><span id="cert-count"></span></div>
 <div id="certificates-root"></div>
-          <div style="text-align: center; margin-top: 1.5rem">
-            <a
-              href="https://www.linkedin.com/in/gssriramofficial/details/certifications/"
-              target="_blank"
-              rel="noopener noreferrer"
-              style="
-                text-decoration: none;
-                color: #3b82f6;
-                font-size: 0.875rem;
-                font-weight: 600;
-                display: inline-flex;
-                align-items: center;
-                gap: 5px;
-              "
-              ><svg width="14" height="14" viewBox="0 0 24 24" fill="#0A66C2" style="flex-shrink: 0">
-                <path
-                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-                /></svg
-              >See all on LinkedIn &rarr;</a
-            >
-          </div>
         </div>
 
         <!-- ============================================================ -->
@@ -2336,7 +2087,8 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
         <!-- Honors & awards, same list style as Education/Work Experience.-->
         <!-- ============================================================ -->
         <div id="page-achievements" class="page-content" style="display: none">
-          <h1 class="mb-8 font-bold text-center page-title" style="color: #e5e5e5">Achievements</h1>
+          <h2 class="mb-8 font-bold text-center page-title" style="color: #e5e5e5">Achievements</h2>
+          <p class="page-subtitle">Awards, contest rankings, and academic recognition.</p>
           <section
             class="section-card rounded-lg p-6"
             style="
@@ -2346,13 +2098,12 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
               border-left: 4px solid #3b82f6;
             "
           >
-            <h2 class="mb-4 font-bold" style="font-size: 1.5rem; color: #e5e5e5">Honors &amp; Awards</h2>
             <div class="space-y-6">
               <div class="achievement-item">
                 <div class="flex items-start gap-3">
                   <div class="w-2 h-2 rounded-full mt-2 flex-shrink-0" style="background: #3b82f6"></div>
                   <div class="flex-1">
-                    <h3>Google | The Big Code 2026 | Round 1 | Top 15,000</h3>
+                    <h2>Google | The Big Code 2026 | Round 1 | Top 15,000</h2>
                     <p style="margin-top: 0.5rem; color: #a3a3a3; font-size: 0.9rem; line-height: 1.5">
                       Ranked among the Top 15,000 participants in India in Round 1 of Google's The Big Code 2026
                       competitive coding contest.
@@ -2364,7 +2115,7 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
                 <div class="flex items-start gap-3">
                   <div class="w-2 h-2 rounded-full mt-2 flex-shrink-0" style="background: #3b82f6"></div>
                   <div class="flex-1">
-                    <h3>Merit Scholarship Certificate</h3>
+                    <h2>Merit Scholarship Certificate</h2>
                     <p style="margin-top: 0.5rem; color: #a3a3a3; font-size: 0.9rem; line-height: 1.5">
                       Awarded a Merit Scholarship by Karpagam College of Engineering &mdash; 100% Tuition Fee Waiver and
                       25% Hostel Fee Waiver, in recognition of academic performance.
@@ -2376,35 +2127,14 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
                 <div class="flex items-start gap-3">
                   <div class="w-2 h-2 rounded-full mt-2 flex-shrink-0" style="background: #3b82f6"></div>
                   <div class="flex-1">
-                    <h3>Certificate of Appreciation &ndash; 100% Attendance</h3>
+                    <h2>Certificate of Appreciation &ndash; 100% Attendance</h2>
                     <p style="margin-top: 0.5rem; color: #a3a3a3; font-size: 0.9rem; line-height: 1.5">
                       Recognized with a Certificate of Appreciation for maintaining 100% attendance.
                     </p>
                   </div>
                 </div>
               </div>
-            <div class="achievement-item"><div class="flex items-start gap-3"><div class="w-2 h-2"></div><div class="flex-1"><h3>HackerRank Orchestrate AI Agent Hackathon</h3><p>#1,846 / 4,448 (Top 42%), Dec 2026.</p></div></div></div><div class="achievement-item"><div class="flex items-start gap-3"><div class="w-2 h-2"></div><div class="flex-1"><h3>Gemini for Bharat Challenge</h3><p>Completed and submitted all 5 tasks (Education – Student track), Dec 2026.</p></div></div></div><div class="achievement-item"><div class="flex items-start gap-3"><div class="w-2 h-2"></div><div class="flex-1"><h3>NPTEL Elite + Silver Certifications</h3><p>Introduction to IoT (IIT Kharagpur, 88%) and Public Speaking (IIT Roorkee, 82%), Nov 2026.</p></div></div></div><div class="achievement-item"><div class="flex items-start gap-3"><div class="w-2 h-2"></div><div class="flex-1"><h3>SEBI Investor Certification Examination (NISM)</h3><p>Passed, Nov 2026.</p></div></div></div><div class="achievement-item"><div class="flex items-start gap-3"><div class="w-2 h-2"></div><div class="flex-1"><h3>Consecutive Centums in Computer Science</h3><p>100/100 in both 11th and 12th grade higher secondary.</p></div></div></div></div>
-            <div style="text-align: center; margin-top: 1.5rem">
-              <a
-                href="https://www.linkedin.com/in/gssriramofficial/details/honors/"
-                target="_blank"
-                rel="noopener noreferrer"
-                style="
-                  text-decoration: none;
-                  color: #3b82f6;
-                  font-size: 0.875rem;
-                  font-weight: 600;
-                  display: inline-flex;
-                  align-items: center;
-                  gap: 5px;
-                "
-                ><svg width="14" height="14" viewBox="0 0 24 24" fill="#0A66C2" style="flex-shrink: 0">
-                  <path
-                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-                  /></svg
-                >See all on LinkedIn &rarr;</a
-              >
-            </div>
+            <div class="achievement-item"><div class="flex items-start gap-3"><div class="w-2 h-2"></div><div class="flex-1"><h2>HackerRank Orchestrate AI Agent Hackathon</h2><p>#1,846 / 4,448 (Top 42%), Dec 2026.</p></div></div></div><div class="achievement-item"><div class="flex items-start gap-3"><div class="w-2 h-2"></div><div class="flex-1"><h2>Gemini for Bharat Challenge</h2><p>Completed and submitted all 5 tasks (Education – Student track), Dec 2026.</p></div></div></div><div class="achievement-item"><div class="flex items-start gap-3"><div class="w-2 h-2"></div><div class="flex-1"><h2>NPTEL Elite + Silver Certifications</h2><p>Introduction to IoT (IIT Kharagpur, 88%) and Public Speaking (IIT Roorkee, 82%), Nov 2026.</p></div></div></div><div class="achievement-item"><div class="flex items-start gap-3"><div class="w-2 h-2"></div><div class="flex-1"><h2>SEBI Investor Certification Examination (NISM)</h2><p>Passed, Nov 2026.</p></div></div></div><div class="achievement-item"><div class="flex items-start gap-3"><div class="w-2 h-2"></div><div class="flex-1"><h2>Consecutive Centums in Computer Science</h2><p>100/100 in both 11th and 12th grade higher secondary.</p></div></div></div></div>
           </section>
         </div>
 
@@ -2416,8 +2146,8 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
         <!-- toggled via nav.                                              -->
         <!-- ============================================================ -->
         <div id="page-contact" class="page-content" style="display: none">
-          <h1 class="mb-8 font-bold text-center page-title" style="color: #e5e5e5">Contact Information</h1>
-          <p class="contact-subtitle">Get in touch for opportunities, collaborations, or a friendly chat.</p>
+          <h2 class="mb-8 font-bold text-center page-title" style="color: #e5e5e5">Contact</h2>
+          <p class="page-subtitle">Get in touch for opportunities, collaborations, or a friendly chat.</p>
           <div class="contact-grid">
             <section class="section-card rounded-lg p-6">
               <h2 class="card-head"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4CC38A" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7.5 18a4.5 4.5 0 0 1 9 0"/></svg>Direct Contact</h2>
@@ -2438,12 +2168,14 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
             </section>
             <section class="section-card rounded-lg p-6">
               <h2 class="card-head"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#A78BFA" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>Send a Message</h2>
-              <div class="message-form">
-                <div class="field"><label for="contact-name">Full Name</label><div class="input-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><input id="contact-name" type="text" autocomplete="name" placeholder="Enter your full name"></div></div>
-                <div class="field"><label for="contact-email">Email Address</label><div class="input-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><input id="contact-email" type="email" autocomplete="email" placeholder="Enter your email address"></div></div>
-                <div class="field"><label for="contact-message">Your Message</label><textarea id="contact-message" rows="6" placeholder="Write your message here... (e.g. project inquiries, collaborative ideas, questions)"></textarea></div>
-                <button type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>Send Message</button>
-              </div>
+              <form class="message-form" id="message-form">
+                <div class="field"><label for="contact-name">Full Name</label><div class="input-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><input id="contact-name" name="name" required type="text" autocomplete="name" placeholder="Enter your full name"></div></div>
+                <div class="field"><label for="contact-email">Email Address</label><div class="input-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><input id="contact-email" name="email" required type="email" autocomplete="email" placeholder="Enter your email address"></div></div>
+                <div class="field"><label for="contact-message">Your Message</label><textarea id="contact-message" name="message" required rows="6" placeholder="Write your message here... (e.g. project inquiries, collaborative ideas, questions)"></textarea></div>
+                <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                <button type="submit"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>Send Message</button>
+                <p id="form-status" role="status"></p>
+              </form>
             </section>
           </div>
         </div>
@@ -2602,9 +2334,15 @@ function logoHTML(name){
       if(c.querySelector(".lg"))return;
       const row=c.firstElementChild,dot=row&&row.firstElementChild,body=row&&row.lastElementChild;
       if(!dot||dot===body)return;
-      const h=body.querySelector("h3");
+      const h=body.querySelector("h2");
       dot.replaceWith(el(logoHTML(h?h.textContent:body.textContent)));
       c.classList.add("tile");
+      if(c.matches(".edu-item,.exp-item,.achievement-item")){
+        const spans=[...body.querySelectorAll(":scope > span:not(.exp-badge)")];
+        const when=spans.find(s=>/^\s*([A-Z][a-z]+\.? )?20\d\d/.test(s.textContent));
+        if(when)when.classList.add("when");
+        if(c.matches(".edu-item"))body.querySelectorAll(":scope > .sub").forEach(s=>s.classList.add("note"));
+      }
       const links=body.querySelectorAll("a");
       if(links.length){let box=links[links.length-1];while(box.parentNode!==body)box=box.parentNode;box.classList.add("actions");}
       c.parentNode.classList.add("tiles");
@@ -2751,8 +2489,19 @@ function logoHTML(name){
         if (pageName === "about") pageName = "home";
         const page = document.getElementById("page-" + pageName);
         if (!page) return;
-        document.querySelectorAll(".page-content").forEach((p) => (p.style.display = "none"));
-        page.style.display = "block";
+        document.querySelectorAll(".page-content").forEach((p) => {
+          p.style.display = p === page ? "block" : "none";
+          p.hidden = p !== page;
+          // Only the active page's main title is an <h1>
+          const title = p.querySelector("#hero-name, .page-title");
+          const tag = p === page ? "H1" : "H2";
+          if (title && title.tagName !== tag) {
+            const next = document.createElement(tag);
+            [...title.attributes].forEach((a) => next.setAttribute(a.name, a.value));
+            next.append(...title.childNodes);
+            title.replaceWith(next);
+          }
+        });
         currentPage = pageName;
         setMeta(pageName);
         updateNavButtons();
@@ -3386,7 +3135,7 @@ function logoHTML(name){
 
           const tierEl = document.createElement("div");
           tierEl.className = "cert-tier"; tierEl.dataset.tier = tierMeta.key;
-          tierEl.innerHTML = `<div class="cert-tier-header"><span class="cert-tier-icon">${tierMeta.icon}</span><h3>${tierMeta.title}</h3><span class="cert-tier-sub">${tierMeta.subtitle}</span></div>`;
+          tierEl.innerHTML = `<div class="cert-tier-header"><span class="cert-tier-icon">${tierMeta.icon}</span><h2>${tierMeta.title}</h2><span class="cert-tier-sub">${tierMeta.subtitle}</span></div>`;
 
           // Group by organization, preserving first-seen order within the tier
           const orgs = [];
@@ -3463,6 +3212,7 @@ function logoHTML(name){
         if (cert.credId) credEl.innerHTML = `<strong>Credential ID:</strong> ${cert.credId}`;
 
         document.getElementById("cert-modal-verify").hidden = !cert.url || cert.url === "#"; if (cert.url) document.getElementById("cert-modal-verify").href = cert.url;
+        document.querySelector(".cert-modal-preview-hint").style.display = cert.url && cert.url !== "#" ? "" : "none";
 
         document.getElementById("cert-modal-overlay").classList.add("open");
         document.body.classList.add("cert-modal-locked");
@@ -3732,7 +3482,7 @@ function logoHTML(name){
 
                 const langSeeAllWrap = document.createElement("div");
                 langSeeAllWrap.style.cssText = "text-align:center;margin-top:1.5rem;";
-                langSeeAllWrap.innerHTML = `<a href="https://www.linkedin.com/in/gssriramofficial/details/languages/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:${primary};font-size:0.875rem;font-weight:600;display:inline-flex;align-items:center;gap:5px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="#0A66C2" style="flex-shrink:0;"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>See all on LinkedIn &rarr;</a>`;
+                langSeeAllWrap.innerHTML = "";
                 langContainer.appendChild(langSeeAllWrap);
 
                 return;
@@ -3956,5 +3706,34 @@ function logoHTML(name){
       // ================================================================
       
     </script>
-  </body>
+      <script>
+      const SCRIPT_URL = "";
+
+      document.getElementById("message-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const form = event.target;
+        const button = form.querySelector('button[type="submit"]');
+        const status = document.getElementById("form-status");
+        const { name, email, message, website } = Object.fromEntries(new FormData(form));
+
+        button.disabled = true;
+        status.textContent = "Sending…";
+        try {
+          if (!SCRIPT_URL) throw new Error("SCRIPT_URL is not set");
+          const response = await fetch(SCRIPT_URL, {
+            method: "POST",
+            body: JSON.stringify({ name, email, message, website }),
+          });
+          const result = await response.json();
+          if (!response.ok || result.ok === false || result.result === "error") throw new Error("Send failed");
+          form.reset();
+          status.textContent = "Message sent. I'll reply by email.";
+        } catch (error) {
+          status.textContent = "Message not sent. Please email gssriram@gssriram.live instead.";
+        } finally {
+          button.disabled = false;
+        }
+      });
+    </script>
+</body>
 </html>
