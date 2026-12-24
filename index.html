@@ -615,7 +615,7 @@
         inset: 0;
         background: rgba(0, 0, 0, 0.72);
         backdrop-filter: blur(4px);
-        display: flex;
+        display: none;
         align-items: center;
         justify-content: center;
         padding: 24px;
@@ -625,6 +625,7 @@
         transition: opacity 0.25s ease;
       }
       .cert-modal-overlay.open {
+        display: flex;
         opacity: 1;
         pointer-events: auto;
       }
@@ -1139,17 +1140,23 @@
       /* ===== Shared width: navbar, main, footer ===== */
       #navbar > div, main > div, #footer > div { max-width:76rem!important; padding-left:clamp(1.25rem,4vw,2.5rem)!important; padding-right:clamp(1.25rem,4vw,2.5rem)!important; }
       #footer > div { padding-top:16px!important; padding-bottom:16px!important; }
-      #about-description { max-width:72ch; margin-left:auto; margin-right:auto; }
+      #about-description { max-width:none; width:100%; white-space:normal!important; text-align:justify; text-justify:inter-word; hyphens:auto; }
+      #about-description p { margin:0 0 1.35rem; }
+      #about-description p:last-child { margin-bottom:0; }
+      #page-home section.section-card { padding-top:0!important; padding-bottom:0!important; margin-bottom:0!important; }
       /* ===== Home: keep the resume button above the fold ===== */
       main > div { padding-top:2rem!important; }
-      #page-home header { margin-bottom:2rem!important; }
-      #page-home header > div { gap:.75rem!important; margin-bottom:0!important; }
-      #page-home #profile-picture { width:9.5rem!important; height:9.5rem!important; }
-      #page-home #hero-name { margin-bottom:.25rem!important; padding:2px 8px; }
-      #page-home #hero-tagline { max-width:80ch; margin:0 auto .25rem!important; padding:2px 8px; }
-      #page-home #hero-location-item { padding:4px 12px!important; }
-      #page-home #resume-button { padding:10px 22px!important; }
-      #page-home .mt-6 { margin-top:.5rem!important; }
+      #page-home header { margin-bottom:0!important; }
+      #page-home header > div { gap:0!important; margin-bottom:0!important; }
+      #page-home #profile-picture { width:136px!important; height:136px!important; margin-bottom:1.25rem!important; }
+      #page-home #hero-name { margin-bottom:0.55rem!important; padding:2px 8px; }
+      #page-home header > div > div:has(> #hero-tagline) { width:100%; }
+      #page-home #hero-tagline { max-width:76rem; width:100%; text-align:center; font-size:1rem!important; font-weight:400; color:var(--muted)!important; margin:0 auto 1.4rem!important; line-height:1.5!important; text-wrap:balance; padding:0; }
+      #page-home .mt-6 { margin-top:0!important; margin-bottom:3.25rem!important; }
+      #page-home #about-description { line-height:1.75; }
+      /* main already adds 2rem top and 3rem bottom: these top it up to 2.75rem and 3.5rem */
+      #page-home { padding-top:0.75rem; padding-bottom:0.5rem; }
+      @media (max-width:639px) { #page-home #about-description { text-align:left; hyphens:manual; } }
       /* ===== Certificate org headings on one line ===== */
       .cert-tier { grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))!important; }
       .cert-org-group { min-width:0; }
@@ -1159,7 +1166,7 @@
       /* ===== Contact ===== */
       .page-title { margin-bottom:0.5rem!important; }
       .page-subtitle { text-align:center; color:var(--muted); margin:0 0 2rem; }
-      #page-contact .contact-grid { grid-template-columns:minmax(300px,.92fr) minmax(420px,1.35fr); gap:24px; align-items:stretch; }
+      #page-contact .contact-grid { grid-template-columns:1fr 1.4fr; gap:2.5rem; align-items:stretch; }
       @media (max-width:899.98px) { #page-contact .contact-grid { grid-template-columns:minmax(0,1fr); } }
       #page-contact .section-card { padding:28px!important; min-width:0; }
       .card-head { display:flex; align-items:center; gap:10px; margin:0 0 20px; font-size:1.25rem; font-weight:700; }
@@ -1173,8 +1180,6 @@
       .pills { display:flex; flex-wrap:wrap; gap:10px; margin-top:6px; }
       #page-contact .pills a { display:inline-flex; align-items:center; gap:8px; margin:0; padding:8px 16px; border-radius:6px; font-size:.875rem; font-weight:600; text-decoration:none; }
       #page-contact .pills a svg { width:16px; height:16px; flex:none; }
-      #page-contact .pills a.call { background:#2383E2; color:#fff!important; }
-      #page-contact .pills a.wa { background:#25D366; color:#06210F!important; }
       #page-contact .message-form { gap:16px; }
       .field { display:grid; gap:6px; } .field label { font-size:.875rem; font-weight:500; }
       .input-wrap { position:relative; }
@@ -1190,6 +1195,15 @@
       .page-content:not(#page-contact) section.section-card,
       .page-content:not(#page-contact) section.section-card:hover { background:transparent!important; border:0!important; box-shadow:none!important; padding-left:0!important; padding-right:0!important; }
       .lg, #page-contact .contact-row .lg { background:transparent!important; border:0!important; box-shadow:none!important; }
+
+      /* ===== Buttons: one base, two primary, the rest outline ===== */
+      .page-content .actions a, #page-contact .pills a, #page-contact .contact-resume, .cert-modal-verify-btn, .cert-controls button, #cert-tabs button, #profile-tabs button, #page-home #resume-button, #page-contact .message-form button { border-radius:6px!important; font-size:0.875rem!important; font-weight:500!important; display:inline-flex; align-items:center; gap:0.45rem!important; transition:background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease!important; }
+      #page-home #resume-button, #page-contact .message-form button { background:#2383e2!important; color:#ffffff!important; border:1px solid #2383e2!important; }
+      #page-home #resume-button:hover, #page-contact .message-form button:hover { background:#1d73c9!important; border-color:#1d73c9!important; }
+      #page-home #resume-button { padding:0.55rem 1.15rem!important; }
+      .page-content .actions a, #page-contact .pills a, #page-contact .contact-resume, .cert-modal-verify-btn, .cert-controls button, #cert-tabs button, #profile-tabs button { background:rgba(255,255,255,0.03)!important; color:#d4d4d4!important; border:1px solid rgba(255,255,255,0.14)!important; padding:0.45rem 0.9rem!important; text-decoration:none!important; }
+      .page-content .actions a:hover, #page-contact .pills a:hover, #page-contact .contact-resume:hover, .cert-modal-verify-btn:hover, .cert-controls button:hover, #cert-tabs button:hover, #profile-tabs button:hover, #cert-tabs button[aria-pressed=true], #profile-tabs button[aria-pressed=true] { background:rgba(35,131,226,0.12)!important; border-color:rgba(35,131,226,0.48)!important; color:#ffffff!important; }
+      #page-contact .direct-contact { display:flex; flex-direction:column; justify-content:flex-start; }
       .exp-badge, .exp-badge:hover { background:transparent!important; border:0!important; padding:0!important; margin:0!important; color:var(--muted)!important; text-transform:uppercase; letter-spacing:.06em; }
 
       /* ===== Education, Experience, Projects, Achievements: hairline rows ===== */
@@ -1256,6 +1270,37 @@
       }
       .hp-field { position:absolute!important; left:-9999px; }
       #form-status { margin:0; font-size:.875rem; color:var(--muted); min-height:1.3em; }
+
+      /* ===== Slim secondary buttons: projects, experience, contact ===== */
+      .page-content .actions a, #page-contact .pills a, #page-contact .contact-resume { display:inline-flex!important; align-items:center!important; gap:0.35rem!important; padding:0.35rem 0.75rem!important; font-size:0.8125rem!important; font-weight:500!important; line-height:1.2!important; border-radius:6px!important; }
+      #page-contact .pills a svg { width:14px; height:14px; flex:none; }
+      #page-contact .direct-contact .pills a { gap:0.4rem!important; }
+      #page-contact .direct-contact .card-head { margin-bottom:20px; }
+      #page-contact .direct-contact div.contact-value { line-height:1.5; padding-top:10px; }
+      #page-contact .resume-block { flex:1; display:flex; flex-direction:column; margin-top:24px; padding-top:24px; border-top:1px solid var(--border); }
+      #page-contact .doc-preview { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:8px; padding:12px 14px; background:#1a1a1a; border:1px solid rgba(255,255,255,0.12); border-radius:8px; }
+      #page-contact .doc-lines { flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:2px; width:100%; min-height:0; }
+      #page-contact .doc-sec { display:flex; flex-direction:column; gap:1px; }
+      #page-contact .doc-name { align-self:center; font-size:0.72rem; font-weight:700; letter-spacing:0.02em; line-height:1.2; color:#e5e5e5; }
+      #page-contact .doc-contact, #page-contact .doc-links { display:flex; justify-content:center; align-items:center; gap:6px; }
+      #page-contact .doc-contact i, #page-contact .doc-links i { display:block; width:30px; height:2px; border-radius:2px; background:rgba(255,255,255,0.14); }
+      #page-contact .doc-links i { width:22px; height:2px; }
+      #page-contact .doc-contact em, #page-contact .doc-links em { font-style:normal; font-size:0.45rem; line-height:3px; color:#666666; }
+      #page-contact .doc-head { display:block; padding-bottom:1px; border-bottom:1px solid rgba(255,255,255,0.08); font-size:0.46rem; font-weight:600; line-height:1.3; letter-spacing:0.08em; text-transform:uppercase; color:#9b9b9b; }
+      #page-contact .doc-row { display:flex; justify-content:space-between; align-items:center; height:3px; }
+      #page-contact .doc-row > i { display:block; height:2px; border-radius:2px; background:rgba(255,255,255,0.14); }
+      #page-contact .doc-inline { justify-content:flex-start; gap:6px; }
+      #page-contact .doc-row > i.bright { background:rgba(255,255,255,0.32); }
+      #page-contact .doc-row > i.dot { width:3px; border-radius:50%; background:rgba(255,255,255,0.4); }
+      #page-contact .doc-indent { padding-left:8px; }
+      #page-contact .doc-preview { flex:none; box-sizing:border-box; width:100%; max-width:195px; aspect-ratio:210 / 297; margin:0 auto; padding:12px 12px; border-radius:8px; }
+      #page-contact .direct-contact .card-head { margin-bottom:8px; }
+      #page-contact .direct-contact .contact-row + .contact-row { margin-top:12px; padding-top:12px; }
+      #page-contact .direct-contact div.contact-value { padding-top:2px; }
+      #page-contact .direct-contact .resume-block { margin-top:10px; padding-top:10px; }
+      #page-contact .doc-btn { align-self:center; margin-top:10px; text-decoration:none; flex:none; display:inline-flex; align-items:center; gap:0.4rem; padding:0.35rem 0.75rem; font-size:0.8125rem; font-weight:500; line-height:1.2; border-radius:6px; background:rgba(255,255,255,0.03); color:#d4d4d4!important; border:1px solid rgba(255,255,255,0.14); transition:background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+      #page-contact .doc-btn svg { width:14px; height:14px; flex:none; }
+      #page-contact .doc-btn:hover, #page-contact .doc-btn:focus-visible { background:rgba(35,131,226,0.16); border-color:rgba(35,131,226,0.55); color:#ffffff!important; }
     </style>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 </head>
@@ -1405,21 +1450,8 @@
                   Sriram G S
                 </h1>
                 <p id="hero-tagline" class="mb-3 interactive-text" style="font-size: 1.125rem; color: #6b7280">
-                  Intern @ Infosys Springboard | IT Student @ Karpagam College of Engineering (KCE) | 4250+ Problems
-                  Solved | 290+ Active Coding Days | 260+ Days Current Streak | 110+ Contests | LeetCode 1800+ |
-                  CodeChef 3&#9733;
-                  (1600+) &amp; DSA 4&#9733; (1900+) | Codeforces Pupil (1200+) | Code360 Specialist (1770+) | AtCoder
-                  120+
+                  B.Tech IT @ KCE · Python Developer Intern @ Infosys Springboard · Prompt Engineering Intern @ Excelerate · Google Student Ambassador
                 </p>
-                <div
-                  id="hero-location-item"
-                  class="location-item inline-flex items-center justify-center gap-2 px-4 py-2"
-                  style="color: #3b82f6; cursor: pointer"
-                  aria-label="Sriram's current location"
-                >
-                  <span>&#128205;</span>
-                  <span id="hero-location-text">Coimbatore (College)</span>
-                </div>
                 <div class="mt-6">
                   <a
                     id="resume-button"
@@ -1452,7 +1484,7 @@
                       <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                       <polyline points="14 2 14 8 20 8" />
                     </svg>
-                    View My Resume
+                    Resume
                   </a>
                 </div>
               </div>
@@ -1467,18 +1499,15 @@
               border-left: 4px solid #3b82f6;
             "
           >
-            <h2 id="about-title" class="mb-4 font-bold" style="font-size: 1.5rem; color: #e5e5e5">Summary</h2>
-            <p
+            <div
               id="about-description"
               class="leading-relaxed"
               style="font-size: 1rem; color: #e5e5e5; white-space: pre-line"
-            >As someone who pursued Computer Science as my major in higher secondary, I built a foundation in C++, Python, and MySQL, and earned consecutive centums in Computer Science. That deepened my passion for technology and inspired me to pursue engineering. Because of my dedication and strong academic performance, I earned a merit scholarship from Karpagam College of Engineering, where I'm now pursuing my B.Tech in Information Technology.
-
-In my first semester, I strengthened my fundamentals with C. In my second semester, I expanded into Data Structures and Algorithms, along with HTML, CSS, and JavaScript. Now, as I enter my third semester, I'm excited to explore new topics, such as Java.
-
-In parallel, I've been focused on placement preparation. I've solved 4,250+ problems across platforms like LeetCode, CodeChef, Codeforces, GeeksforGeeks, HackerRank, HackerEarth, and Coding Ninjas, and built up ratings including LeetCode 1800+, CodeChef 3★ (1600+), CodeChef DSA 4★ (1900+), Codeforces Pupil (1200+), Code360 Specialist (1770+), and AtCoder 120+ — all of which have sharpened my problem-solving skills.
-
-I've been selected as a Python Developer Intern at Infosys Springboard (Oct–Dec 2026), which I'm looking forward to for hands-on industry experience, while also building projects, pursuing certifications, and sharing my journey along the way. I look forward to applying my skills to create impactful solutions and growing as a technology professional.</p>
+            >
+              <p>I'm a B.Tech Information Technology student at Karpagam College of Engineering (2025–2029, CGPA 8.45/10, Merit Scholar) with a foundation in C, C++, Python, Java, and full-stack web development, built on consecutive centums in higher secondary Computer Science. I focus on clean software architecture, AI-assisted tooling, and hardware-software prototypes like LiFi optical communication.</p>
+              <p>In competitive programming, I've solved 4,250+ problems across LeetCode (1800+), CodeChef (3★ / DSA 4★), Codeforces (Pupil), and Code360 (Specialist), and reached the pitching round of HAC'KP 2026 at Google Bengaluru as well as Top 42% in HackerRank's Orchestrate AI Agent Hackathon.</p>
+              <p>Right now, I'm a Python Developer Intern (Batch 5) with Infosys Springboard Virtual Internship 7.0 and a Prompt Engineering &amp; Research Intern at Excelerate, alongside serving as a Google Student Ambassador, GDGoC KCE Core Team member, Unstop Campus Champion, Internshala Student Partner, and merged open-source contributor to Notepad++.</p>
+            </div>
           </section>
 </div>
 
@@ -1596,7 +1625,7 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
                           font-size: 0.8rem;
                           font-weight: 600;
                         "
-                        >&#128279; Live</a
+                        >Live &rarr;</a
                       >
                       <a
                         href="https://github.com/gssriram9050/festraa"
@@ -1612,7 +1641,7 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
                           font-size: 0.8rem;
                           font-weight: 600;
                         "
-                        >&#128187; Repo</a
+                        >Repo &rarr;</a
                       >
                     </div>
                   </div>
@@ -1653,7 +1682,7 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
                           font-size: 0.8rem;
                           font-weight: 600;
                         "
-                        >&#128279; Live</a
+                        >Live &rarr;</a
                       >
                       <a
                         href="https://github.com/gssriram9050/traffic-flow"
@@ -1669,7 +1698,7 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
                           font-size: 0.8rem;
                           font-weight: 600;
                         "
-                        >&#128187; Repo</a
+                        >Repo &rarr;</a
                       >
                     </div>
                   </div>
@@ -1707,7 +1736,7 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
                           font-size: 0.8rem;
                           font-weight: 600;
                         "
-                        >&#128279; Live</a
+                        >Live &rarr;</a
                       >
                       <a
                         href="https://github.com/gssriram9050/lifi"
@@ -1723,7 +1752,7 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
                           font-size: 0.8rem;
                           font-weight: 600;
                         "
-                        >&#128187; Repo</a
+                        >Repo &rarr;</a
                       >
                     </div>
                   </div>
@@ -2149,7 +2178,7 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
           <h2 class="mb-8 font-bold text-center page-title" style="color: #e5e5e5">Contact</h2>
           <p class="page-subtitle">Get in touch for opportunities, collaborations, or a friendly chat.</p>
           <div class="contact-grid">
-            <section class="section-card rounded-lg p-6">
+            <section class="section-card rounded-lg p-6 direct-contact">
               <h2 class="card-head"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4CC38A" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7.5 18a4.5 4.5 0 0 1 9 0"/></svg>Direct Contact</h2>
               <div class="contact-row">
                 <span class="lg tone-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#5EA1E8" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span>
@@ -2163,7 +2192,53 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
               </div>
               <div class="contact-row">
                 <span class="lg tone-amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#F2A65A" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
-                <a class="contact-value" href="mailto:gssriram@gssriram.live">gssriram@gssriram.live</a>
+                <div>
+                  <div class="contact-value">gssriram@gssriram.live</div>
+                  <div class="pills">
+                    <a href="mailto:gssriram@gssriram.live"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email</a>
+                  </div>
+                </div>
+              </div>
+              <div class="resume-block">
+                <div class="doc-preview" aria-hidden="true">
+                  <span class="doc-lines" aria-hidden="true">
+                    <span class="doc-sec">
+                      <b class="doc-name">Sriram G S</b>
+                      <span class="doc-contact"><i></i><em>|</em><i></i><em>|</em><i></i></span>
+                    </span>
+                    <span class="doc-sec">
+                      <b class="doc-head">Education</b>
+                      <span class="doc-row"><i style="width:56%"></i><i style="width:20%"></i></span>
+                      <span class="doc-row doc-inline"><i style="width:42%"></i></span>
+                    </span>
+                    <span class="doc-sec">
+                      <b class="doc-head">Skills</b>
+                      <span class="doc-row doc-inline"><i class="bright" style="width:18%"></i><i style="width:14%"></i><i style="width:20%"></i><i style="width:12%"></i></span>
+                      <span class="doc-row doc-inline"><i class="bright" style="width:24%"></i><i style="width:18%"></i><i style="width:12%"></i><i style="width:16%"></i></span>
+                    </span>
+                    <span class="doc-sec">
+                      <b class="doc-head">Experience</b>
+                      <span class="doc-row"><i style="width:58%"></i><i style="width:20%"></i></span>
+                      <span class="doc-row doc-inline doc-indent"><i class="dot"></i><i style="width:76%"></i></span>
+                    </span>
+                    <span class="doc-sec">
+                      <b class="doc-head">Projects</b>
+                      <span class="doc-row"><i style="width:46%"></i><span class="doc-links"><i></i><em>|</em><i></i></span></span>
+                      <span class="doc-row doc-inline doc-indent"><i class="dot"></i><i style="width:68%"></i></span>
+                    </span>
+                    <span class="doc-sec">
+                      <b class="doc-head">Achievements</b>
+                      <span class="doc-row doc-inline"><i class="dot"></i><i style="width:72%"></i></span>
+                      <span class="doc-row doc-inline"><i class="dot"></i><i style="width:56%"></i></span>
+                    </span>
+                    <span class="doc-sec">
+                      <b class="doc-head">Certificates</b>
+                      <span class="doc-row"><i style="width:54%"></i><i style="width:18%"></i></span>
+                      <span class="doc-row"><i style="width:46%"></i><i style="width:18%"></i></span>
+                    </span>
+                  </span>
+                </div>
+                <a class="doc-btn" href="./resume.pdf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Resume</a>
               </div>
             </section>
             <section class="section-card rounded-lg p-6">
@@ -2173,7 +2248,7 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
                 <div class="field"><label for="contact-email">Email Address</label><div class="input-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><input id="contact-email" name="email" required type="email" autocomplete="email" placeholder="Enter your email address"></div></div>
                 <div class="field"><label for="contact-message">Your Message</label><textarea id="contact-message" name="message" required rows="6" placeholder="Write your message here... (e.g. project inquiries, collaborative ideas, questions)"></textarea></div>
                 <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
-                <button type="submit"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>Send Message</button>
+                <button type="submit"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>Send</button>
                 <p id="form-status" role="status"></p>
               </form>
             </section>
@@ -2196,7 +2271,7 @@ I've been selected as a Python Developer Intern at Infosys Springboard (Oct–De
     <!-- identically whether opened from your host, a local file, or    -->
     <!-- with the network disabled.                                     -->
     <!-- ============================================================ -->
-    <div id="cert-modal-overlay" class="cert-modal-overlay" onclick="if (event.target === this) closeCertModal();">
+    <div id="cert-modal-overlay" class="cert-modal-overlay" aria-hidden="true" hidden onclick="if (event.target === this) closeCertModal();">
       <div class="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
         <button type="button" class="cert-modal-close" aria-label="Close" onclick="closeCertModal()">&#10005;</button>
         <div
@@ -2395,11 +2470,11 @@ function logoHTML(name){
         // --- Hero / About Me ---
         hero_name: "Sriram G S",
         hero_tagline:
-          "Intern @ Infosys Springboard | IT Student @ Karpagam College of Engineering (KCE) | 4250+ Problems Solved | 290+ Active Coding Days | 260+ Days Current Streak | 110+ Contests | LeetCode 1800+ | CodeChef 3\u2605 (1600+) & DSA 4\u2605 (1900+) | Codeforces Pupil (1200+) | Code360 Specialist (1770+) | AtCoder 120+",
+          "B.Tech IT @ KCE · Python Developer Intern @ Infosys Springboard · Prompt Engineering Intern @ Excelerate · Google Student Ambassador",
         hero_location: "Coimbatore (College)",
         about_title: "Summary",
         about_description:
-          "As someone who pursued Computer Science as my major in higher secondary, I built a foundation in C++, Python, and MySQL, and earned consecutive centums in Computer Science. That deepened my passion for technology and inspired me to pursue engineering. Because of my dedication and strong academic performance, I earned a merit scholarship from Karpagam College of Engineering, where I'm now pursuing my B.Tech in Information Technology.\n\nIn my first semester, I strengthened my fundamentals with C. In my second semester, I expanded into Data Structures and Algorithms, along with HTML, CSS, and JavaScript. Now, as I enter my third semester, I'm excited to explore new topics, such as Java.\n\nIn parallel, I've been focused on placement preparation. I've solved 4,250+ problems across platforms like LeetCode, CodeChef, Codeforces, GeeksforGeeks, HackerRank, HackerEarth, and Coding Ninjas, and built up ratings including LeetCode 1800+, CodeChef 3★ (1600+), CodeChef DSA 4★ (1900+), Codeforces Pupil (1200+), Code360 Specialist (1770+), and AtCoder 120+ — all of which have sharpened my problem-solving skills.\n\nI've been selected as a Python Developer Intern at Infosys Springboard (Oct–Dec 2026), which I'm looking forward to for hands-on industry experience, while also building projects, pursuing certifications, and sharing my journey along the way. I look forward to applying my skills to create impactful solutions and growing as a technology professional.",
+          "I'm a B.Tech Information Technology student at Karpagam College of Engineering (2025–2029, CGPA 8.45/10, Merit Scholar) with a foundation in C, C++, Python, Java, and full-stack web development, built on consecutive centums in higher secondary Computer Science. I focus on clean software architecture, AI-assisted tooling, and hardware-software prototypes like LiFi optical communication.\n\nIn competitive programming, I've solved 4,250+ problems across LeetCode (1800+), CodeChef (3★ / DSA 4★), Codeforces (Pupil), and Code360 (Specialist), and reached the pitching round of HAC'KP 2026 at Google Bengaluru as well as Top 42% in HackerRank's Orchestrate AI Agent Hackathon.\n\nRight now, I'm a Python Developer Intern (Batch 5) with Infosys Springboard Virtual Internship 7.0 and a Prompt Engineering & Research Intern at Excelerate, alongside serving as a Google Student Ambassador, GDGoC KCE Core Team member, Unstop Campus Champion, Internshala Student Partner, and merged open-source contributor to Notepad++.",
 
         // --- Skills ---
         skills_title: "Skills",
@@ -3214,12 +3289,16 @@ function logoHTML(name){
         document.getElementById("cert-modal-verify").hidden = !cert.url || cert.url === "#"; if (cert.url) document.getElementById("cert-modal-verify").href = cert.url;
         document.querySelector(".cert-modal-preview-hint").style.display = cert.url && cert.url !== "#" ? "" : "none";
 
+        document.getElementById("cert-modal-overlay").hidden = false;
         document.getElementById("cert-modal-overlay").classList.add("open");
+        document.getElementById("cert-modal-overlay").removeAttribute("aria-hidden");
         document.body.classList.add("cert-modal-locked");
       }
 
       function closeCertModal() {
         document.getElementById("cert-modal-overlay").classList.remove("open");
+        document.getElementById("cert-modal-overlay").setAttribute("aria-hidden", "true");
+        document.getElementById("cert-modal-overlay").hidden = true;
         document.body.classList.remove("cert-modal-locked");
         currentCertUrl = null;
       }
@@ -3334,7 +3413,13 @@ function logoHTML(name){
         }
         const aboutDesc = document.getElementById("about-description");
         if (aboutDesc) {
-          aboutDesc.textContent = config.about_description || defaultConfig.about_description;
+          aboutDesc.replaceChildren(
+            ...(config.about_description || defaultConfig.about_description).split(/\n\s*\n/).map((part) => {
+              const p = document.createElement("p");
+              p.textContent = part.trim();
+              return p;
+            }),
+          );
           aboutDesc.style.fontSize = fs + "px";
           aboutDesc.style.color = text;
         }
@@ -3690,9 +3775,6 @@ function logoHTML(name){
 
       // Location click-throughs (duplicated defensively here in case the
       // SDK never fires onConfigChange — see the same logic inside it).
-      document.getElementById("hero-location-item").onclick = () => {
-        window.open("https://maps.google.com/?q=" + encodeURIComponent(defaultConfig.hero_location), "_blank");
-      };
 
       // ================================================================
       // CUSTOM CURSOR — small dot + ring, instant tracking
