@@ -1,25 +1,99 @@
-# Portfolio — Dark-Only Hybrid Theme Preview
+<div align="center">
 
-A single-file static portfolio redesign showcasing a **Dark-Only Hybrid Theme** combining **Dark Bento Grid**, **Glassmorphism**, and **Dark Neumorphism** for **Sriram G S**.
+# Sriram G S
 
-- **Live Production Site:** [https://gssriram.live](https://gssriram.live)
+**Software Developer & Competitive Programmer**<br>
+B.Tech Information Technology · Karpagam College of Engineering
 
-## Design System (Pure Vanilla CSS)
+[![Live site](https://img.shields.io/badge/Live-gssriram.is--a.dev-191919?style=for-the-badge)](https://gssriram.is-a.dev)
 
-- **Dark Bento Grid Foundation:** Deep charcoal canvas (`#09090B`) with subtle ambient radial gradients and structured Bento card surfaces (`#18181B`) framed by crisp `1px solid rgba(255, 255, 255, 0.08)` borders and overhead `inset 0 1px 0 rgba(255, 255, 255, 0.12)` highlights.
-- **Glassmorphism Overlays:** Frosted translucent glass (`rgba(24, 24, 27, 0.65)` + `backdrop-filter: blur(16px)`) on the sticky navbar, hero card, mobile drawer, featured highlight cards, certificate preview modal, and footer.
-- **Dark Neumorphism Controls:** Tactile mid-dark slate (`#1E2028`) controls with dual shadows (`#15161C` / `#272A34`) for nav pills, filter tabs, buttons, and action chips, plus `inset` recessed shadows for the certificate search input, active tabs, pressed states, and progress bars.
+![HTML5](https://img.shields.io/badge/HTML5-191919?style=flat-square&logo=html5)
+![CSS3](https://img.shields.io/badge/CSS3-191919?style=flat-square&logo=css)
+![JavaScript](https://img.shields.io/badge/JavaScript-191919?style=flat-square&logo=javascript)
+![Cloudflare Pages](https://img.shields.io/badge/Cloudflare_Pages-191919?style=flat-square&logo=cloudflarepages)
+![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-191919?style=flat-square&logo=cloudflareworkers)
+![Apps Script](https://img.shields.io/badge/Apps_Script-191919?style=flat-square&logo=googleappsscript)
 
-## Architecture & Highlights
+</div>
 
-- **Zero-build single-file setup:** Pure HTML, CSS, and vanilla JavaScript inside `index.html`—no frameworks, bundlers, build tools, or local asset files.
-- **Deployment ready:** Drop-in compatible with **GitHub Pages** and **Cloudflare Pages**.
-- **SEO & integration ready:** Preserves all meta/Open Graph/Twitter tags, structured JSON-LD schemas, 55 interactive credentials with search/tier filtering and modal preview, and `#hero-tagline` / `hero_tagline` sync hooks.
+> [!NOTE]
+> This repository is a **showcase and architecture overview** of my personal portfolio. It is not a starter template or a setup guide for reuse.
 
-## Repository Structure
+---
+
+## Overview
+
+A dark, editorial portfolio on a `#191919` canvas, set in Inter. It is hand-written HTML, CSS and JavaScript with no framework and no build step.
+
+## Routes
+
+One document, nine clean URLs. A client-side router swaps views and updates the title and canonical link.
+
+| Route | View |
+|---|---|
+| `/` | Home |
+| `/education` | Education |
+| `/research` | Research |
+| `/projects` | Projects |
+| `/experience` | Experience |
+| `/profiles` | Coding and professional profiles, with search |
+| `/achievements` | Achievements |
+| `/certificates` | Certifications, with search and filters |
+| `/contact` | Contact form |
+
+`_redirects` serves each route on Cloudflare Pages and sends `/about` to `/`. Unknown paths get a matching dark `404.html` that returns visitors home.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    V([Visitor]) --> P[Cloudflare Pages<br/>static site]
+    P -->|HTTPS POST| W[Cloudflare Worker<br/>origin check and validation]
+    W -->|shared secret| A[Google Apps Script<br/>mail relay]
+    A --> O([Owner alert])
+    A --> R([Auto-reply to sender])
+    P -.->|on failure| M([Visitor's mail app])
+```
+
+## Contact pipeline
+
+| Layer | Responsibility |
+|---|---|
+| **Browser** | Checks input, shows sending and result states, renders status messages as plain text |
+| **Worker** | Allows only the `https://gssriram.is-a.dev` origin, handles CORS preflight, enforces field limits and email format |
+| **Apps Script** | Sends the owner alert and the auto-reply, and keeps the conversation threaded in both directions |
+| **Fallback** | If delivery fails, the form offers a prefilled `mailto:` draft |
+
+The relay is protected by a `CONTACT_SHARED_SECRET` held server-side. Secrets and the relay URL are never shipped to the browser or committed here. The origin allowlist restricts browsers; it is not authentication, since other clients can spoof the header.
+
+## SEO and metadata
+
+- Consistent `Page | Sriram G S` titles for each route
+- Unified description, Open Graph and Twitter Card tags
+- JSON-LD structured data
+- `robots.txt`, `sitemap.xml` and `llms.txt` for search engines and AI crawlers
+
+## Structure
 
 ```text
 .
-├── index.html   # Self-contained Dark-Only Hybrid portfolio (HTML/CSS/JS)
-└── README.md    # Project overview and design notes
+├── index.html      # All views, styles and scripts
+├── 404.html        # Dark fallback page
+├── _redirects      # Clean-route rules
+├── robots.txt
+├── sitemap.xml
+├── llms.txt
+├── profile.png
+├── favicon.png
+└── resume.pdf
 ```
+
+---
+
+<div align="center">
+
+[Website](https://gssriram.is-a.dev) · [GitHub](https://github.com/gssriram9050) · [LinkedIn](https://linkedin.com/in/gssriramofficial) · [Codolio](https://codolio.com/profile/gssriram)
+
+© Sriram G S
+
+</div>
