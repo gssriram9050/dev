@@ -1,0 +1,42 @@
+# Sriram G S
+
+> Sriram G S — B.Tech IT student at Karpagam College of Engineering (KCE), Coimbatore, India. Infosys Springboard Python Developer Intern, Google Student Ambassador, Google Developer Groups on Campus (GDGoC KCE) Vice Captain of Technical Management, contributed to Notepad++, Excelerate Prompt Engineering & Research Intern, and competitive programmer.
+
+## Pages
+
+- [Home](https://gssriram.is-a.dev/): Summary, current roles and resume.
+- [Projects](https://gssriram.is-a.dev/projects): Web, AI and embedded systems builds.
+- [Experience](https://gssriram.is-a.dev/experience): Internships, open-source work and campus leadership.
+- [Research](https://gssriram.is-a.dev/research): Academic research on code-mixed Tanglish sentiment classification.
+- [Education](https://gssriram.is-a.dev/education): B.Tech in IT (2025–2029) and higher secondary schooling.
+- [Profiles](https://gssriram.is-a.dev/profiles): Coding, developer and social profiles.
+- [Achievements](https://gssriram.is-a.dev/achievements): Contest rankings, hackathons and academic recognition.
+- [Certificates](https://gssriram.is-a.dev/certificates): Professional and technical credentials.
+- [Contact](https://gssriram.is-a.dev/contact): Email, links and message form.
+
+## Research
+
+- [ConG-MoE v2](https://gssriram.is-a.dev/research): A three-head soft-gated ensemble for Tanglish sentiment analysis, benchmarked against other architectures on 20,000 code-mixed comments. It raised mixed-sentiment recall from 20.55% to 74.49% at 0.33 ms single-core CPU latency.
+
+## Featured Projects
+
+- [Dynamic Workflow Automation Platform](https://gssriram.is-a.dev/projects): No-code form builder with versioned links, secure uploads and analytics (Python, FastAPI, PostgreSQL, React).
+- [Intelligent Traffic Flow Predictor & Route Optimizer](https://github.com/gssriram9050/traffic-flow): Dijkstra and A* routing with incident-aware rerouting and forecasting.
+- [LiFi Communication System](https://github.com/gssriram9050/lifi): Optical wireless communication prototype using Arduino UNO, an LED and an LDR.
+- [Festraa](https://github.com/gssriram9050/festraa): Event booking website built with HTML, CSS and JavaScript.
+
+## Experience and Communities
+
+- Python Developer Intern, Infosys Springboard Virtual Internship 7.0 (Oct 2026 – Dec 2026).
+- Prompt Engineering Researcher, Excelerate (Dec 2026 – Present).
+- Google Student Ambassador (Nov 2026 – Present).
+- Vice Captain of Technical Management, GDGoC KCE (Nov 2026 – Present).
+- Open Source Contributor, Notepad++: Tamil localization (Jun 2026 – Present).
+- Member of the Red Hat Open Source Club and AWS Student Builder Group at KCE.
+
+## Links
+
+- [GitHub](https://github.com/gssriram9050)
+- [LinkedIn](https://www.linkedin.com/in/gssriramofficial)
+- [Codolio](https://codolio.com/profile/gssriram)
+- [Email](mailto:gssriram@gssriram.live)
